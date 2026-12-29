@@ -1,0 +1,31 @@
+{
+  "_leia": "Baile do Bosque (MUS-N01): cinco cantigas tradicionais, só a menina no meio. Tudo em tempos da música (`batidaMs` é a duração de um tempo). Cada música tem 4 tempos de entrada, as `partes` cantadas, cada uma com um passo de danca.json, e a parte `livre`, só tocada. `verso` é o tamanho do verso e `letra` diz em que tempo dele entra cada legenda. `sentado` troca o passo de quem dança sentado. `antes` é a fala que chama a música, e `solta` a da parte livre. Os arquivos saem de scripts/baile/cantar.py, que lê estes tempos: mudou aqui, gere de novo. Músicas e falas aprovadas pela direção em 28/12/2026.",
+  "entrada": 4,
+  "respiroMs": 900,
+  "fim": "baile.fim",
+  "luz": { "sobeMs": 2500, "desceMs": 7000, "gesto": 0.3 },
+  "musicas": [
+    { "id": "marcha", "nome": "Marcha, amiguinho", "batidaMs": 577, "verso": 16, "livre": 32, "antes": "baile.comeco", "solta": "baile.livre",
+      "partes": [
+        { "passo": "marcha", "tempos": 12, "sentado": "asas" }, { "passo": "pulinhos", "tempos": 4, "sentado": "bracos" },
+        { "passo": "marcha", "tempos": 12, "sentado": "asas" }, { "passo": "pulinhos", "tempos": 4, "sentado": "bracos" },
+        { "passo": "marcha", "tempos": 12, "sentado": "asas" }, { "passo": "pulinhos", "tempos": 4, "sentado": "bracos" }
+      ],
+      "letra": [[0, "Marcha, amiguinho, cabeça de papel."], [7, "Quem quiser marchar comigo pula até o céu!"]] },
+    { "id": "ciranda", "nome": "Ciranda, cirandinha", "batidaMs": 625, "verso": 16, "livre": 32, "antes": "baile.outra", "solta": "baile.livre-2",
+      "partes": [{ "passo": "balanco", "tempos": 16 }, { "passo": "asas", "tempos": 16 }, { "passo": "balanco", "tempos": 16 }],
+      "letra": [[0, "Ciranda, cirandinha, vamos todos cirandar."], [7, "Vamos dar a meia-volta, volta e meia vamos dar!"]] },
+    { "id": "sapo", "nome": "Sapo cururu", "batidaMs": 682, "verso": 20, "livre": 40, "antes": "baile.sapo", "solta": "baile.livre",
+      "partes": [{ "passo": "bolinha", "tempos": 20, "sentado": "asas" }, { "passo": "pulinhos", "tempos": 20, "sentado": "bracos" }],
+      "letra": [[0, "Sapo cururu, na beira do rio!"], [8, "Quando o sapo canta, ó maninha, é porque tem frio!"]] },
+    { "id": "caranguejo", "nome": "Caranguejo não é peixe", "batidaMs": 600, "verso": 32, "livre": 32, "antes": "baile.outra", "solta": "baile.livre-2",
+      "partes": [
+        { "passo": "bracos", "tempos": 20 }, { "passo": "marcha", "tempos": 12, "sentado": "asas" },
+        { "passo": "bracos", "tempos": 20 }, { "passo": "marcha", "tempos": 12, "sentado": "asas" }
+      ],
+      "letra": [[0, "Caranguejo não é peixe, caranguejo peixe é!"], [7.5, "Caranguejo só é peixe na enchente da maré!"], [15.5, "Ora palma, palma, palma! Ora pé, pé, pé!"], [23.5, "Ora roda, roda, roda, caranguejo peixe é!"]] },
+    { "id": "peixe", "nome": "Peixe vivo", "batidaMs": 789, "verso": 24, "livre": 24, "calma": true, "antes": "baile.calma",
+      "partes": [{ "passo": "balanco", "tempos": 24 }, { "passo": "asas", "tempos": 24 }],
+      "letra": [[0, "Como pode um peixe vivo viver fora da água fria?"], [7.5, "Como poderei viver? Como poderei viver,"], [15, "sem a tua, sem a tua, sem a tua companhia?"]] }
+  ]
+}

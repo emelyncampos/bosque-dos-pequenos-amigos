@@ -1,0 +1,75 @@
+{
+  "_leia": "Poses do bosque. `vale`: qualquer uma destas leituras já é a pose. `somarMs`: tempo na pose, somado, até o bosque responder. Sem reconhecer, o amigo fala `ajuda` depois de `lembrarMs` e o bosque responde depois de mais `esperarMs`.",
+  "respiroMs": 700,
+  "somarMs": 3000,
+  "lembrarMs": 9000,
+  "esperarMs": 9000,
+  "olharMs": 3000,
+  "valeAcimaDe": 0.55,
+  "soltaAbaixoDe": 0.4,
+  "falas": {
+    "oi": "poses.oi",
+    "fim": "poses.fim"
+  },
+  "poses": [
+    {
+      "id": "montanha",
+      "quem": "ursinho",
+      "convite": "poses.montanha",
+      "resposta": "poses.montanha.sol",
+      "ajuda": "poses.assim",
+      "vale": [
+        "ARMS_RAISED",
+        "maos-juntas"
+      ],
+      "hora": "dia"
+    },
+    {
+      "id": "arvore",
+      "quem": "ourico",
+      "convite": "poses.arvore",
+      "resposta": "poses.arvore.passarinho",
+      "ajuda": "poses.apoio",
+      "vale": [
+        "ARMS_RAISED",
+        "pe-no-alto"
+      ],
+      "hora": "dia"
+    },
+    {
+      "id": "flamingo",
+      "quem": "raposa",
+      "convite": "poses.flamingo",
+      "resposta": "poses.flamingo.agua",
+      "ajuda": "poses.apoio",
+      "vale": [
+        "ARMS_OPEN",
+        "pe-no-alto"
+      ],
+      "hora": "dia"
+    },
+    {
+      "id": "sapinho",
+      "quem": "coelhinha",
+      "convite": "poses.sapinho",
+      "resposta": "poses.sapinho.vagalume",
+      "ajuda": "poses.assim",
+      "vale": [
+        "BODY_CROUCHED"
+      ],
+      "hora": "tarde"
+    },
+    {
+      "id": "estrela",
+      "quem": "raposa",
+      "convite": "poses.estrela",
+      "resposta": "poses.estrela.ceu",
+      "ajuda": "poses.assim",
+      "vale": [
+        "ARMS_OPEN",
+        "pernas-abertas"
+      ],
+      "hora": "noite"
+    }
+  ]
+}

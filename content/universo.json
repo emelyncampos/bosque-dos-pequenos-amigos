@@ -1,0 +1,610 @@
+{
+  "_leia": "Lugares e brincadeiras do bosque. Brincadeira tem id fixo e pode aparecer em mais de um lugar. Lugar sem brincadeira pronta não aparece para a criança. 'publicada' está no jogo de sempre; 'em-teste' só se alcança pelos Ajustes do adulto. O mapa usa `interface.mapa`: `caminho` segue a trilha pintada, em % da imagem a partir do alto; `area` é o pedaço da pintura que é o lugar, e `letreiro` diz se o nome fica em cima ou embaixo dela. Os lugares sem brincadeira são só paisagem.",
+  "gestos": {
+    "respiroMs": 1000,
+    "lembrarMs": 14000
+  },
+  "caminho": [
+    {
+      "x": 24,
+      "y": 88,
+      "lugar": "vila"
+    },
+    {
+      "x": 30,
+      "y": 81
+    },
+    {
+      "x": 34,
+      "y": 74
+    },
+    {
+      "x": 31,
+      "y": 66
+    },
+    {
+      "x": 23,
+      "y": 62,
+      "lugar": "trilha"
+    },
+    {
+      "x": 31,
+      "y": 66
+    },
+    {
+      "x": 37,
+      "y": 72
+    },
+    {
+      "x": 46,
+      "y": 74,
+      "lugar": "clareira-musical"
+    },
+    {
+      "x": 56,
+      "y": 72
+    },
+    {
+      "x": 61,
+      "y": 62
+    },
+    {
+      "x": 57,
+      "y": 50
+    },
+    {
+      "x": 44,
+      "y": 46,
+      "lugar": "jardim"
+    },
+    {
+      "x": 35,
+      "y": 40
+    },
+    {
+      "x": 40,
+      "y": 34
+    },
+    {
+      "x": 58,
+      "y": 33
+    },
+    {
+      "x": 70,
+      "y": 38
+    },
+    {
+      "x": 77,
+      "y": 33
+    },
+    {
+      "x": 74,
+      "y": 23
+    },
+    {
+      "x": 81,
+      "y": 23,
+      "lugar": "sossego"
+    }
+  ],
+  "lugares": [
+    {
+      "id": "vila",
+      "nome": "Vila dos Amigos",
+      "fala": "lugar.vila",
+      "cenario": "interface.fundo-abertura",
+      "brincadeiras": [
+        "a-cesta-de-macas",
+        "festa-na-clareira"
+      ],
+      "area": {
+        "x": 2,
+        "y": 62,
+        "w": 29,
+        "h": 30
+      },
+      "letreiro": "embaixo"
+    },
+    {
+      "id": "clareira-musical",
+      "nome": "Clareira Musical",
+      "fala": "lugar.clareira",
+      "cenario": "cenario.clareira-musical",
+      "brincadeiras": [
+        "MUS-01",
+        "MUS-02",
+        "MUS-03",
+        "MUS-04",
+        "MUS-05",
+        "MUS-06",
+        "MUS-07",
+        "MUS-08",
+        "MUS-N01"
+      ],
+      "area": {
+        "x": 33,
+        "y": 48,
+        "w": 29,
+        "h": 28
+      },
+      "letreiro": "embaixo"
+    },
+    {
+      "id": "jardim",
+      "nome": "Jardim das Descobertas",
+      "fala": "lugar.jardim",
+      "cenario": "cenario.jardim",
+      "brincadeiras": [
+        "JAR-N04",
+        "JAR-N03",
+        "JAR-N06",
+        "JAR-N01",
+        "JAR-N02",
+        "JAR-N05"
+      ],
+      "area": {
+        "x": 38,
+        "y": 24,
+        "w": 25,
+        "h": 24
+      },
+      "letreiro": "em-cima"
+    },
+    {
+      "id": "trilha",
+      "nome": "Trilha dos Movimentos",
+      "fala": "lugar.trilha",
+      "cenario": "cenario.caminho",
+      "brincadeiras": [
+        "treino-movimentos",
+        "MOV-N01",
+        "MOV-N04",
+        "MOV-N07",
+        "MOV-N08",
+        "MOV-N05"
+      ],
+      "area": {
+        "x": 7,
+        "y": 37,
+        "w": 27,
+        "h": 25
+      },
+      "letreiro": "em-cima"
+    },
+    {
+      "id": "biblioteca",
+      "nome": "Biblioteca do Bosque",
+      "fala": null,
+      "cenario": null,
+      "brincadeiras": []
+    },
+    {
+      "id": "sossego",
+      "nome": "Cantinho do Sossego",
+      "fala": "lugar.sossego",
+      "cenario": "cenario.sossego",
+      "brincadeiras": [
+        "SOS-N01",
+        "SOS-N02",
+        "SOS-N03",
+        "SOS-N04",
+        "SOS-N05"
+      ],
+      "area": {
+        "x": 77,
+        "y": 8,
+        "w": 22,
+        "h": 28
+      },
+      "letreiro": "embaixo"
+    }
+  ],
+  "brincadeiras": [
+    {
+      "id": "a-cesta-de-macas",
+      "nome": "A cesta de maçãs",
+      "fala": "atividade.cesta",
+      "status": "publicada",
+      "tela": "historia",
+      "controles": [
+        "corpo"
+      ],
+      "arte": "objeto.cesta-cheia",
+      "episodio": "a-cesta-de-macas",
+      "capa": "interface.capa-macas"
+    },
+    {
+      "id": "festa-na-clareira",
+      "nome": "A festa na clareira",
+      "fala": "atividade.festa",
+      "status": "em-teste",
+      "tela": "historia",
+      "episodio": "festa-na-clareira",
+      "controles": [
+        "corpo"
+      ],
+      "arte": "personagem.coelhinha.danca.1",
+      "cenario": "cenario.clareira-noite"
+    },
+    {
+      "id": "treino-movimentos",
+      "nome": "Brincar com o corpo",
+      "fala": "atividade.treino",
+      "status": "publicada",
+      "tela": "movimentos",
+      "controles": [
+        "corpo"
+      ],
+      "arte": "crianca.ARMS_RAISED",
+      "capa": "interface.capa-passeio"
+    },
+    {
+      "id": "MUS-01",
+      "nome": "Piano do Bosque",
+      "fala": "atividade.piano-livre",
+      "status": "em-teste",
+      "tela": "piano",
+      "modo": "livre",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "personagem.ourico.tres-quartos"
+    },
+    {
+      "id": "MUS-02",
+      "nome": "Siga o amiguinho",
+      "fala": "atividade.piano-guiado",
+      "status": "em-teste",
+      "tela": "piano",
+      "modo": "guiado",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "personagem.ourico.oferecendo"
+    },
+    {
+      "id": "MUS-03",
+      "nome": "Dança dos Amigos",
+      "fala": "atividade.danca",
+      "status": "em-teste",
+      "tela": "danca",
+      "roteiro": "danca",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "personagem.coelhinha.danca.1"
+    },
+    {
+      "id": "MUS-04",
+      "nome": "Estátua Musical",
+      "fala": "atividade.estatua",
+      "status": "em-teste",
+      "tela": "danca",
+      "roteiro": "estatua",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "personagem.ursinho.danca.1"
+    },
+    {
+      "id": "MUS-05",
+      "nome": "Eco Musical",
+      "fala": "atividade.eco",
+      "status": "em-teste",
+      "tela": "eco",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "personagem.ourico.tocando"
+    },
+    {
+      "id": "MUS-06",
+      "nome": "Jardim dos Sons",
+      "fala": "atividade.jardim",
+      "status": "em-teste",
+      "tela": "piano",
+      "modo": "jardim",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "personagem.coelhinha.oferecendo"
+    },
+    {
+      "id": "MUS-07",
+      "nome": "Orquestra do Bosque",
+      "fala": "atividade.orquestra",
+      "status": "em-teste",
+      "tela": "orquestra",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "personagem.raposa.danca.1"
+    },
+    {
+      "id": "MUS-08",
+      "nome": "Maestro Mirim",
+      "fala": "atividade.maestro",
+      "status": "em-teste",
+      "tela": "maestro",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "crianca.ARMS_RAISED"
+    },
+    {
+      "id": "MUS-N01",
+      "nome": "Baile do Bosque",
+      "fala": "atividade.baile",
+      "status": "em-teste",
+      "tela": "baile",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "crianca.danca.1"
+    },
+    {
+      "id": "MOV-N01",
+      "nome": "Imite os bichinhos",
+      "fala": "atividade.bichinhos",
+      "status": "em-teste",
+      "tela": "danca",
+      "roteiro": "bichinhos",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "personagem.coelhinha.danca.1",
+      "cenario": "cenario.caminho"
+    },
+    {
+      "id": "MOV-N04",
+      "nome": "Espelho dos Amigos",
+      "fala": "atividade.espelho",
+      "status": "em-teste",
+      "tela": "espelho",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "personagem.coelhinha.bracos-abertos",
+      "cenario": "cenario.clareira"
+    },
+    {
+      "id": "MOV-N07",
+      "nome": "Poses do bosque",
+      "fala": "atividade.poses",
+      "status": "em-teste",
+      "tela": "poses",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "crianca.arvore",
+      "cenario": "cenario.clareira"
+    },
+    {
+      "id": "MOV-N08",
+      "nome": "Ponte do riacho",
+      "fala": "atividade.ponte",
+      "status": "em-teste",
+      "tela": "ponte",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "personagem.ourico.tres-quartos",
+      "cenario": "cenario.riacho"
+    },
+    {
+      "id": "MOV-N05",
+      "nome": "Alcance a flor",
+      "fala": "atividade.flor",
+      "status": "em-teste",
+      "tela": "flor",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "objeto.abelhinha",
+      "cenario": "cenario.caramanchao"
+    },
+    {
+      "id": "SOS-N01",
+      "nome": "Folhinha que sobe e desce",
+      "fala": "atividade.folhinha",
+      "status": "em-teste",
+      "tela": "folhinha",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "crianca.ARMS_RAISED",
+      "cenario": "cenario.sossego"
+    },
+    {
+      "id": "SOS-N02",
+      "nome": "Sons da natureza",
+      "fala": "atividade.sons",
+      "status": "em-teste",
+      "tela": "sons",
+      "controles": [
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "raposa.descansando",
+      "cenario": "cenario.ponte"
+    },
+    {
+      "id": "SOS-N03",
+      "nome": "Boa noite, amigos",
+      "fala": "atividade.noite",
+      "status": "em-teste",
+      "tela": "noite",
+      "controles": [
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "raposa.descansando",
+      "cenario": "cenario.clareira-noite"
+    },
+    {
+      "id": "SOS-N04",
+      "nome": "Alongamento dos amigos",
+      "fala": "atividade.alongar",
+      "status": "em-teste",
+      "tela": "alongar",
+      "controles": [
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "crianca.ARMS_OPEN",
+      "cenario": "cenario.sossego"
+    },
+    {
+      "id": "SOS-N05",
+      "nome": "Luzes do fim de tarde",
+      "fala": "atividade.luzes",
+      "status": "em-teste",
+      "tela": "luzes",
+      "controles": [
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "objeto.lanterna-acesa",
+      "cenario": "cenario.clareira-tarde"
+    },
+    {
+      "id": "JAR-N04",
+      "nome": "Plantar e regar",
+      "fala": "atividade.plantar",
+      "status": "em-teste",
+      "tela": "plantar",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "flor.rosa",
+      "cenario": "cenario.jardim"
+    },
+    {
+      "id": "JAR-N03",
+      "nome": "Conte comigo",
+      "fala": "atividade.contar",
+      "status": "em-teste",
+      "tela": "contar",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "crianca.pulo",
+      "cenario": "cenario.jardim"
+    },
+    {
+      "id": "JAR-N06",
+      "nome": "Grande e pequeno",
+      "fala": "atividade.tamanho",
+      "status": "em-teste",
+      "tela": "tamanho",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "personagem.ursinho.frente",
+      "cenario": "cenario.jardim"
+    },
+    {
+      "id": "JAR-N01",
+      "nome": "Cores do bosque",
+      "fala": "atividade.cores",
+      "status": "em-teste",
+      "tela": "cores",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "flor.azul",
+      "cenario": "cenario.jardim"
+    },
+    {
+      "id": "JAR-N02",
+      "nome": "Formas escondidas",
+      "fala": "atividade.formas",
+      "status": "em-teste",
+      "tela": "formas",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "objeto.biscoito",
+      "cenario": "cenario.jardim"
+    },
+    {
+      "id": "JAR-N05",
+      "nome": "Onde cada coisa mora?",
+      "fala": "atividade.casas",
+      "status": "em-teste",
+      "tela": "casas",
+      "controles": [
+        "corpo",
+        "controle",
+        "toque",
+        "teclado"
+      ],
+      "arte": "objeto.passarinho",
+      "cenario": "cenario.jardim"
+    }
+  ]
+}

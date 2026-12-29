@@ -1,0 +1,51 @@
+{
+  "_leia": "Espelho dos Amigos. Primeiro a criança copia a coelhinha (`gestos`), depois a coelhinha copia a criança (`inventar`), e as duas dançam. Sem reconhecer, convida uma vez depois de `lembrarMs` e segue depois de mais `esperarMs`. `sentada`: falso tira o gesto no modo sentado.",
+  "respiroMs": 700,
+  "lembrarMs": 8000,
+  "esperarMs": 8000,
+  "olharMs": 1100,
+  "copias": 4,
+  "dancaMs": 22000,
+  "gestos": [
+    {
+      "gesto": "ARMS_RAISED",
+      "fala": "espelho.cima"
+    },
+    {
+      "gesto": "ARMS_OPEN",
+      "fala": "espelho.abertos"
+    },
+    {
+      "gesto": "LEAN_RIGHT",
+      "fala": "espelho.lado"
+    },
+    {
+      "gesto": "LEAN_LEFT",
+      "fala": "espelho.outro-lado"
+    },
+    {
+      "gesto": "BODY_CROUCHED",
+      "fala": "espelho.abaixa",
+      "sentada": false
+    }
+  ],
+  "inventar": {
+    "ARMS_RAISED": "espelho.copia-cima",
+    "ARMS_OPEN": "espelho.copia-abertos",
+    "LEAN_RIGHT": "espelho.copia-lado",
+    "LEAN_LEFT": "espelho.copia-lado",
+    "BODY_CROUCHED": "espelho.copia-abaixa"
+  },
+  "falas": {
+    "oi": "espelho.oi",
+    "isso": [
+      "espelho.isso-1",
+      "espelho.isso-2"
+    ],
+    "juntinho": "espelho.juntinho",
+    "inventa": "espelho.inventa",
+    "qualquer": "espelho.qualquer",
+    "danca": "espelho.danca",
+    "fim": "espelho.fim"
+  }
+}

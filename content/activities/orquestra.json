@@ -1,0 +1,10 @@
+{
+  "_leia": "Orquestra do Bosque (MUS-07). Cada pedra chama um amigo, da esquerda para a direita; com 2 ou 3 pedras, valem os primeiros. `nota` é o som na hora da pisada, em hertz. `recorte` é o pedaço da pintura da clareira que mostra o instrumento (x, y e lado, em pixels de 1672x941), até chegarem as pedras pintadas (`tecla.<instrumento>`). Falas e música provisórias.",
+  "camadas": [
+    { "instrumento": "xilofone", "amigo": "coelhinha", "parado": "personagem.coelhinha.tres-quartos", "nota": 523.25, "recorte": [118, 262, 230] },
+    { "instrumento": "tambor", "amigo": "ourico", "parado": "personagem.ourico.tres-quartos", "nota": 130.81, "recorte": [466, 276, 188] },
+    { "instrumento": "flauta", "amigo": "raposa", "parado": "raposa.corpo.atenta", "nota": 659.25, "recorte": [1246, 272, 160] },
+    { "instrumento": "violao", "amigo": "ursinho", "parado": "personagem.ursinho.tres-quartos", "nota": 196.0, "recorte": [1352, 232, 296] }
+  ],
+  "tempos": { "conviteMs": 25000, "totalMs": 150000, "respiroMs": 600 }
+}

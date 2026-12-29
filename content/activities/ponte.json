@@ -1,0 +1,28 @@
+{
+  "_leia": "Ponte do riacho. Cada travessia tem passos: a fala convida, qualquer gesto da lista vale, e quem está na ponte anda mais um pedaço. Passo sem gesto só fala. Sem reconhecer, convida uma vez depois de `lembrarMs` e atravessa do mesmo jeito depois de mais `esperarMs`.",
+  "respiroMs": 700,
+  "lembrarMs": 8000,
+  "esperarMs": 8000,
+  "andarMs": 2600,
+  "chegarMs": 900,
+  "falas": { "oi": "ponte.oi", "ajuda": "poses.assim", "fim": "ponte.fim" },
+  "travessias": [
+    { "quem": "ourico", "chegou": "ponte.ourico.chegou", "passos": [
+      { "fala": "ponte.ourico", "gestos": ["ARMS_OPEN"] }
+    ] },
+    { "quem": "coelhinha", "chegou": "ponte.coelhinha.chegou", "passos": [
+      { "fala": "ponte.coelhinha", "gestos": [] },
+      { "fala": "espelho.lado", "gestos": ["LEAN_RIGHT"] },
+      { "fala": "espelho.outro-lado", "gestos": ["LEAN_LEFT"] }
+    ] },
+    { "quem": "ursinho", "chegou": "ponte.ursinho.chegou", "passos": [
+      { "fala": "ponte.ursinho", "gestos": ["ARMS_OPEN"] },
+      { "fala": "ponte.ursinho.balanca", "gestos": ["LEAN_RIGHT", "LEAN_LEFT"] }
+    ] },
+    { "quem": "crianca", "chegou": "ponte.crianca.chegou", "passos": [
+      { "fala": "ponte.crianca", "gestos": ["ARMS_OPEN"] },
+      { "fala": "ponte.crianca.balanca", "gestos": ["LEAN_RIGHT", "LEAN_LEFT"] },
+      { "gestos": ["LEAN_LEFT", "LEAN_RIGHT"] }
+    ] }
+  ]
+}

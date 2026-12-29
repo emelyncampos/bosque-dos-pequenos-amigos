@@ -1,0 +1,12 @@
+{
+  // Ponte entre a TV e o aparelho da câmera.
+  // Sem endereço próprio: só o site do jogo chega aqui, por functions/ligacao/[codigo].js.
+  "name": "bosque-ligacao",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "SALAS", "class_name": "Sala" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }],
+  "observability": { "enabled": false }
+}

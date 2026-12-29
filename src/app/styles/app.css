@@ -1,0 +1,800 @@
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body {
+  background: var(--cor-papel);
+  color: var(--cor-texto);
+  font-family: var(--fonte);
+  font-size: clamp(16px, 1.15vw + 0.5vh, 30px);
+  line-height: 1.45;
+}
+h1 { font-size: 2.2em; line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.25em; margin: 0 0 0.4em; }
+p { margin: 0; }
+
+.tela { position: relative; min-height: 100%; padding: var(--margem-tv) calc(var(--margem-tv) * 1.4); background-size: cover; background-position: center; }
+.centro { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.centro > * + * { margin-top: 0.9em; }
+.pagina { max-width: 62em; margin: 0 auto; }
+.pagina > * + * { margin-top: 1.2em; }
+.sub { font-size: 1.15em; }
+.miudo { font-size: max(0.72em, 14px); overflow-wrap: anywhere; }
+.linha { display: flex; flex-wrap: wrap; justify-content: center; margin: -0.4em; }
+.centro > .linha, .cartao > .linha { margin-top: 0.8em; }
+.pagina .linha { justify-content: flex-start; margin: 1em -0.4em 0; }
+.linha > * { margin: 0.4em; }
+.coluna { display: grid; gap: 0.7em; margin-top: 1em; }
+
+.botao {
+  min-height: 48px; padding: 0.55em 1.4em; border-radius: 999px; border: 2px solid var(--cor-marrom);
+  font: inherit; font-weight: 600; cursor: pointer; background: var(--cor-musgo); border-color: #4a5c22; color: #fff8e8;
+}
+.botao.secundario { border-color: var(--cor-oliva); background: transparent; color: var(--cor-texto); }
+.botao.discreto { background: transparent; border-color: transparent; color: var(--cor-texto); font-weight: 500; text-decoration: underline; }
+.botao:hover { filter: brightness(1.08); }
+.botao:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 4px solid var(--cor-ferrugem); outline-offset: 3px; }
+
+.canto-direito, .canto-esquerdo { position: absolute; top: calc(var(--margem-tv) * 0.8); margin: 0; }
+.canto-direito { right: var(--margem-tv); }
+.canto-esquerdo { left: var(--margem-tv); }
+.canto-esquerdo .botao, .calibracao .canto-direito .botao { background: var(--cor-papel-claro); }
+.tag-provisorio {
+  position: absolute; left: calc(var(--margem-tv) * 1.4); top: var(--margem-tv); margin: 0; padding: 0.2em 0.8em; border: 2px dashed var(--cor-marrom);
+  border-radius: 999px; font-size: max(0.65em, 13px);
+}
+
+.abertura, .preparo, .movimentos, .despedida, .calibracao { background-position: center bottom; }
+.abertura { height: 100vh; min-height: 0; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+.logo { padding: 1vh 6vw 3vh; background: radial-gradient(closest-side, rgba(255, 244, 222, 0.96) 55%, rgba(255, 244, 222, 0)); }
+.logo img { display: block; height: 25vh; max-width: 80vw; object-fit: contain; }
+.abertura .amigos { margin-top: auto; }
+.abertura > .botao { margin: 0.8vh 0 0; padding: 0.35em 1.4em; background: var(--cor-papel-claro); border: var(--borda); font-size: 1.15em; }
+.amigos { display: flex; align-items: flex-end; justify-content: center; max-width: 100%; }
+.amigos img { height: 38vh; max-width: 24vw; object-fit: contain; object-position: bottom; margin: 0 0.6vw; }
+.amigos img:nth-child(2) { height: 34vh; }
+
+.companhia[src*="descansando"] { height: 34vh; }
+
+.botao-arte { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: inherit; cursor: pointer; border-radius: var(--raio); line-height: 1.2; }
+.botao-arte img { display: block; margin: 0 auto; transition: transform 150ms ease-out; }
+.botao-arte:hover img, .botao-arte:focus-visible img { transform: scale(1.06); }
+.botao-arte:focus-visible { outline: 5px solid var(--cor-ferrugem); outline-offset: 5px; }
+.botao-arte span { display: block; margin-top: 0.4em; padding: 0.15em 1em; border: var(--borda); border-radius: 999px; font-size: 1.2em; }
+.botao-comecar { margin: 1vh 0 0.5vh; border-radius: 999px; }
+.botao-comecar img { height: 17vh; }
+.botao-som, .botao-pausar { border-radius: 50%; }
+.botao-som img, .botao-pausar img { height: max(11vh, 56px); }
+.botao-continuar img, .botao-sair img { height: 25vh; }
+.botao-de-novo img, .botao-casa img { height: 15vh; }
+.som { position: relative; display: inline-block; line-height: 0; }
+.som[data-ligado="false"] img { opacity: 0.55; }
+.som[data-ligado="false"]::after { content: ""; position: absolute; left: 12%; top: 47%; width: 76%; height: 7%; border-radius: 99px; background: var(--cor-ferrugem); transform: rotate(-45deg); pointer-events: none; }
+
+.raposa { height: 36vh; }
+.andando { position: relative; width: 29vh; }
+.andando img { position: absolute; left: 0; top: 0; height: 100%; opacity: 0; animation: passo 960ms step-end infinite; }
+.andando img:nth-child(1) { opacity: 1; }
+.andando img:nth-child(2) { animation-delay: 160ms; }
+.andando img:nth-child(3) { animation-delay: 320ms; }
+.andando img:nth-child(4) { animation-delay: 480ms; }
+.andando img:nth-child(5) { animation-delay: 640ms; }
+.andando img:nth-child(6) { animation-delay: 800ms; }
+@keyframes passo { 0% { opacity: 1; } 16.67% { opacity: 0; } 100% { opacity: 0; } }
+.fala-guia { display: flex; align-items: center; justify-content: center; }
+.fala-guia .fala { min-height: 0; max-width: 24em; margin-left: 0.6em; padding: 0.45em 1.2em; border: var(--borda); border-radius: 2em; background: var(--cor-papel-claro); text-wrap: wrap; }
+
+.quadro { border: 6px solid var(--cor-musgo); border-radius: var(--raio); background: var(--cor-papel-claro); }
+.quadro img { display: block; height: 100%; margin: 0 auto; }
+.preparo { height: 100vh; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.preparo .cartao { max-width: 50vw; margin-right: 2vw; }
+.preparo .cartao > * + * { margin-top: 0.6em; }
+.preparo .quadro { width: 30vw; height: 62vh; padding: 3vh 0 2vh; margin-bottom: 8vh; overflow: hidden; }
+.preparo .companhia { position: absolute; right: 29.5vw; bottom: var(--margem-tv); height: 28vh; }
+.preparo .linha { justify-content: flex-start; }
+@keyframes aparece { from { opacity: 0; transform: translateY(6%); } }
+.lista-preparo { max-width: 38em; margin: 0; padding-left: 1.2em; }
+.lista-preparo li + li { margin-top: 0.2em; }
+.codigo { font-size: 3em; font-weight: 600; line-height: 1.1; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+input.codigo { width: 5.2em; max-width: 100%; padding: 0.1em 0.3em; border: 2px solid var(--cor-marrom); border-radius: 12px; background: var(--cor-papel-claro); color: inherit; font-family: inherit; }
+.codigo-camera { display: flex; flex-wrap: wrap; align-items: flex-end; }
+.codigo-camera > * { margin: 0 1em 0.6em 0; }
+.botao:disabled { opacity: 0.5; cursor: default; }
+[hidden] { display: none !important; }
+.privacidade { max-width: 40em; padding: 0.5em 0.9em; border-radius: 16px; background: var(--cor-espelho); }
+
+.fala { font-size: 1.7em; font-weight: 600; line-height: 1.25; min-height: 1.25em; text-align: center; text-wrap: balance; }
+.espelho-grande { background: var(--cor-espelho); border: 0.4em solid var(--cor-oliva); border-radius: var(--raio); overflow: hidden; line-height: 0; transition: border-color 400ms; }
+.espelho-grande[data-pronto="true"] { border-color: var(--cor-musgo); }
+.espelho-grande canvas { width: auto; max-width: 100%; height: 42vh; }
+.calibracao > .miudo { padding: 0 0.8em; border-radius: 99px; background: var(--cor-papel-claro); }
+.calibracao .raposa { height: 30vh; }
+.calibracao .andando { width: 24vh; }
+.barra { position: relative; width: min(24em, 80vw); height: 0.9em; border-radius: 999px; background: var(--cor-espelho); overflow: hidden; }
+.barra > div { height: 100%; background: var(--cor-musgo); transform-origin: left; transform: scaleX(0); transition: transform 120ms linear; }
+
+.cenario, .cenario > div { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.cenario > div { background-size: cover; background-position: center bottom; opacity: 0; transition: opacity 900ms ease-in-out, transform 1600ms ease-in-out; transform-origin: 50% 100%; }
+.cenario > div[data-visivel="true"] { opacity: 1; }
+.movimentos > :not(.cenario) { z-index: 1; }
+.movimentos > .passos, .movimentos > .palco, .movimentos > .fala-guia { position: relative; }
+.despedida { justify-content: flex-start; }
+.despedida .fala-guia .raposa { height: 26vh; }
+.despedida > .resumo { padding: 0 1.4em; border-radius: var(--raio); background: var(--cor-papel-claro); }
+.despedida > .amigos { margin-top: auto; }
+.despedida .amigos img:nth-child(n) { height: 34vh; }
+.despedida .amigos img:last-child { height: 19vh; }
+.despedida .linha > * { margin: 0 0.8em; }
+.movimentos { height: 100vh; min-height: 0; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+.passos { display: flex; justify-self: center; list-style: none; margin: 0; padding: 0.5em 0.8em; border-radius: 999px; background: var(--cor-papel-claro); }
+.movimentos .tag-provisorio { background: var(--cor-papel-claro); }
+.passos li { width: 1em; height: 1em; margin: 0 0.35em; border-radius: 50%; border: 3px solid var(--cor-musgo); transition: background 400ms, transform 400ms; }
+.passos li[data-estado="feito"] { background: var(--cor-musgo); }
+.passos li[data-estado="agora"] { transform: scale(1.4); background: var(--cor-papel-claro); }
+.palco { display: grid; grid-template-columns: 1fr 2fr; min-height: 0; }
+/* Em cima do tronco, a figura sobe um pouco, para ele não encostar na fala. */
+.chao { transition: transform 500ms ease-out; }
+.chao[data-tronco="true"] { transform: translate(0, -0.1px); }
+.palco svg { width: 100%; height: 100%; min-height: 0; overflow: visible; }
+.demonstracao { position: relative; align-self: start; justify-self: center; width: 43vh; height: 43vh; margin-top: 1vh; border: var(--borda); border-width: 6px; border-radius: 50%; background: var(--cor-papel-claro); }
+.demonstracao img { position: absolute; left: 0; right: 0; bottom: 11%; height: 78%; margin: 0 auto; }
+.demonstracao img:first-child { animation: descansa 3600ms step-end infinite; }
+.demonstracao img:last-child { animation: demonstra 3600ms step-end infinite; }
+/* Pulo: a figura parada dobra e sobe; no ar, de braços para cima. */
+.demonstracao[data-tipo="JUMP"] img:first-child { animation: descansa-pulo 1300ms step-end infinite; }
+.demonstracao[data-tipo="JUMP"] img:last-child { animation: demonstra-pulo 1300ms ease-out infinite; }
+@keyframes descansa-pulo { 0% { opacity: 1; } 35% { opacity: 0; } 85% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes demonstra-pulo { 0%, 34.9% { opacity: 0; transform: none; } 35% { opacity: 1; transform: none; } 58% { opacity: 1; transform: translateY(-12%); } 84.9% { opacity: 1; transform: none; } 85%, 100% { opacity: 0; transform: none; } }
+.demonstracao[data-tipo="STEP"] img { animation: quadro 1000ms step-end infinite; }
+.demonstracao[data-tipo="STEP"] img:last-child { animation-delay: -500ms; }
+@keyframes descansa { 0% { opacity: 1; } 28% { opacity: 0; } 82% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes demonstra { 0% { opacity: 0; } 28% { opacity: 1; } 82% { opacity: 0; } 100% { opacity: 0; } }
+.objeto { fill: var(--cor-marrom); stroke: var(--cor-papel-claro); stroke-width: 0.04; paint-order: stroke; transition: transform 900ms ease-in-out; }
+.objeto.lento { transition-duration: 2200ms; }
+.onda { fill: none; stroke: var(--cor-salvia); stroke-width: 0.03; transform-origin: 0 -0.6px; animation: onda 1400ms ease-out both; }
+@keyframes onda { from { transform: scale(0.5); opacity: 0.9; } to { transform: scale(1.15); opacity: 0; } }
+.espelho-pequeno { position: absolute; right: calc(var(--margem-tv) * 1.4); bottom: var(--margem-tv); width: 17vw; min-width: 120px; border-radius: 12px; }
+.movimentos > .fala-guia { min-height: 15vh; margin-right: 20vw; padding-left: 24vw; }
+.movimentos .raposa { position: absolute; left: 1vw; bottom: 0; }
+
+.historia { height: 100vh; min-height: 0; overflow: hidden; }
+.historia > .canto-direito, .historia > .tag-provisorio { z-index: 3; }
+.historia .tag-provisorio { left: auto; top: auto; right: calc(var(--margem-tv) * 1.4); bottom: 0.4vh; border: 0; background: none; }
+/* O palco é sempre 16:9, para cada item cair no mesmo lugar em qualquer tela. */
+.teatro { position: absolute; left: 50%; bottom: 0; width: 100vw; max-width: 177.78vh; height: 56.25vw; max-height: 100vh; transform: translateX(-50%); animation: acende 700ms ease-out both; }
+@keyframes acende { from { opacity: 0; } }
+.item { position: absolute; width: 0; display: flex; justify-content: center; transition: left 1200ms ease-in-out, bottom 1200ms ease-in-out, height 1200ms ease-in-out; }
+.item[data-frente="true"] { z-index: 2; }
+.item .pose { flex: none; height: 100%; transition: transform 1200ms ease-in-out; }
+.item img { display: block; height: 100%; }
+.item.crianca { z-index: 1; }
+.item.crianca svg { flex: none; height: 100%; width: auto; overflow: visible; }
+.item .raposa { height: 100%; width: 29vh; }
+.item[data-fala="true"] { animation: conversa 900ms ease-in-out infinite alternate; }
+.item[data-entra="direita"] .pose { animation: vem-da-direita 1100ms ease-out; }
+.item[data-entra="esquerda"] .pose { animation: vem-da-esquerda 1100ms ease-out; }
+/* Dança no compasso da música: 116 batidas por minuto. */
+.item[data-danca="true"] { animation: danca var(--compasso, 1034ms) ease-in-out infinite; transform-origin: 50% 100%; }
+.item[data-danca="true"]:nth-child(even) { animation-name: danca-espelho; }
+.item[data-pulo="0"] { animation: pulo-a 620ms ease-out; }
+.item[data-pulo="1"] { animation: pulo-b 620ms ease-out; }
+@keyframes danca { 0% { transform: rotate(-7deg); } 25% { transform: translateY(-7%); } 50% { transform: rotate(7deg); } 75% { transform: translateY(-7%); } 100% { transform: rotate(-7deg); } }
+@keyframes danca-espelho { 0% { transform: rotate(7deg); } 25% { transform: translateY(-9%); } 50% { transform: rotate(-7deg); } 75% { transform: translateY(-9%); } 100% { transform: rotate(7deg); } }
+@keyframes pulo-a { 40% { transform: translateY(-22%); } }
+@keyframes pulo-b { 40% { transform: translateY(-22%); } }
+.item[data-entra="cima"] .pose { animation: brota 600ms ease-out; transform-origin: 50% 100%; }
+@keyframes brota { 0% { transform: scale(0); } 70% { transform: scale(1.15); } }
+@keyframes conversa { to { transform: translateY(-3%); } }
+@keyframes vem-da-direita { from { margin-left: 60vw; } }
+@keyframes vem-da-esquerda { from { margin-left: -60vw; } }
+.historia > .demonstracao { position: absolute; left: var(--margem-tv); top: var(--margem-tv); width: 38vh; height: 38vh; margin: 0; z-index: 2; }
+.legenda { position: absolute; z-index: 3; left: 50%; bottom: 3.5vh; width: -webkit-max-content; width: max-content; max-width: 56vw; min-height: 0; padding: 0.35em 1.1em; transform: translateX(-50%); border: var(--borda); border-radius: 2em; background: var(--cor-papel-claro); }
+.historia[data-aviso="true"] > .legenda { visibility: hidden; }
+
+.companhia { height: 46vh; margin-right: 1vw; align-self: flex-end; }
+/* Com um aviso aberto, a raposa está ao lado dele: a do fundo sai, para não haver duas. */
+.movimentos[data-aviso="true"] > .fala-guia { visibility: hidden; }
+.sobreposicao { z-index: 5; position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; padding: 1em; background: rgba(77, 64, 55, 0.45); overflow: auto; }
+.cartao .quadro { width: 34vh; height: 38vh; padding: 2vh 0 1vh; margin: 1em auto 0; }
+.sobreposicao .cartao { text-align: center; }
+.sobreposicao .cartao ol { text-align: left; }
+.para-adulto { align-items: center; font-size: 0.8em; }
+.para-adulto .botao-som img { height: 60px; }
+.cartao { border: var(--borda); max-width: 34em; padding: 1.4em 1.8em; border-radius: var(--raio); background: var(--cor-papel-claro); }
+.cartao h2 { font-size: 1.6em; }
+.cartao .fala { font-size: 1.3em; text-align: left; }
+.cartao ol { padding-left: 1.2em; }
+
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(17em, 1fr)); gap: 1.1em; }
+label { display: grid; align-content: start; gap: 0.35em; font-weight: 600; }
+label .miudo { font-weight: 400; }
+select, input[type="range"] { width: 100%; min-height: 44px; font: inherit; font-size: max(0.9em, 16px); }
+select { padding: 0 0.7em; border: 2px solid var(--cor-marrom); border-radius: 12px; background: var(--cor-papel-claro); color: inherit; }
+input[type="range"] { accent-color: var(--cor-musgo); }
+
+.veredito { padding: 0.8em 1.1em; border-radius: var(--raio); font-weight: 600; background: var(--cor-salvia); }
+.veredito[data-veredito="com-limites"], .veredito[data-veredito="falta-algo"] { background: var(--cor-oliva); }
+.veredito[data-veredito="nao-funciona"] { background: var(--cor-papel-claro); border: 3px solid var(--cor-ferrugem); }
+.checagens { list-style: none; margin: 1.2em 0 0; padding: 0; }
+.checagens li { display: grid; grid-template-columns: 5.5em 14em 1fr; gap: 0.8em; padding: 0.6em 0; border-top: 1px solid var(--cor-oliva); }
+
+.lab { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.6em; }
+.lab canvas { width: 100%; border-radius: var(--raio); }
+.lab .barra { width: 100%; }
+.lab .barra i { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--cor-ferrugem); }
+.medidor { margin-bottom: 0.6em; }
+.medidas { display: grid; align-content: start; grid-template-columns: auto 1fr; gap: 0.15em 1em; margin: 0.8em 0 0; font-size: max(0.8em, 14px); }
+.medidas dt { font-weight: 600; }
+.medidas dd { margin: 0; overflow-wrap: anywhere; }
+.lab h2 { margin-top: 1em; }
+.registro { min-height: 9em; margin: 0; }
+
+.resumo { text-align: left; max-width: 100%; }
+.resumo summary { cursor: pointer; min-height: 44px; padding: 0.4em 0; text-align: center; }
+table { border-collapse: collapse; font-size: 0.85em; }
+th, td { padding: 0.35em 0.8em 0.35em 0; text-align: left; border-bottom: 1px solid var(--cor-oliva); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .legenda { max-width: 92vw; }
+  .historia > .demonstracao { top: 5em; }
+  .lab { grid-template-columns: 1fr; }
+  .checagens li { grid-template-columns: 1fr; gap: 0.1em; }
+  .movimentos > .fala-guia { margin: 0 0 22vh; padding-left: 0; }
+  .movimentos .raposa { position: static; }
+  .raposa, .calibracao .raposa { height: 15vh; }
+  .calibracao .andando { width: 12vh; }
+  .palco { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .demonstracao { width: 24vh; height: 24vh; }
+  .preparo { height: auto; min-height: 100%; }
+  .preparo .cartao { max-width: none; margin: 0; }
+  .preparo .quadro, .companhia, .preparo .companhia { display: none; }
+  .botao-continuar img, .botao-sair img { height: 16vh; }
+  .canto-direito { top: 0.3em; right: 0.2em; }
+  .logo { margin-top: 2.6em; }
+  .amigos img, .amigos img:nth-child(n) { height: auto; }
+  .tag-provisorio { left: 0.8em; top: 0.9em; }
+  .passos { margin-top: 3em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onda { animation: none; opacity: 0; }
+  .item, .item .pose { animation: none !important; }
+  .raposa, .andando img { animation: none; }
+}
+
+/* Bosque maior, EM TESTE. */
+.mapa { height: 100vh; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.mapa > h1.fala { padding: 0.35em 1.1em; border: var(--borda); border-radius: 2em; background: var(--cor-papel-claro); font-size: 1.9em; min-height: 0; }
+.escolhas { display: flex; justify-content: center; align-items: stretch; margin-top: 5vh; }
+.escolha { display: flex; flex-direction: column; width: 27vw; margin: 0 1.2vw; padding: 0; overflow: hidden; border: var(--borda); border-width: 6px; border-radius: var(--raio); background: var(--cor-papel-claro); color: inherit; font: inherit; font-weight: 600; cursor: pointer; transition: transform 180ms ease-out; }
+.escolha .vista { flex: 1; display: flex; align-items: flex-end; justify-content: center; height: 42vh; padding-top: 3vh; background-size: cover; background-position: center bottom; }
+.escolha .vista img { height: 34vh; max-width: 90%; object-fit: contain; object-position: bottom; }
+.escolha .nome { display: block; padding: 0.4em 0.5em; font-size: 1.35em; line-height: 1.2; }
+.escolha:hover, .escolha:focus { transform: scale(1.05); }
+.escolha:focus { outline: 6px solid var(--cor-ferrugem); outline-offset: 4px; }
+.mapa > .tag-provisorio, .piano > .tag-provisorio { left: auto; top: auto; right: calc(var(--margem-tv) * 1.4); bottom: 0.4vh; border: 0; z-index: 3; }
+.preparo .preparo-piano { max-width: 78vw; margin: 0; }
+
+.piano { height: 100vh; min-height: 0; overflow: hidden; }
+.piano > .legenda { top: calc(var(--margem-tv) * 1.4); bottom: auto; }
+.piano > .canto-direito { z-index: 3; }
+.piano > .espelho-pequeno { right: auto; left: calc(var(--margem-tv) * 1.4); top: calc(var(--margem-tv) * 1.4); bottom: auto; z-index: 2; }
+.teclas { position: absolute; z-index: 1; left: 5vw; right: 5vw; bottom: 5vh; height: 34vh; display: flex; }
+.tecla { position: relative; flex: 1; margin: 0 1vw; padding: 0; border: var(--borda); border-width: 6px; border-radius: 45% 45% 40% 40% / 38% 38% 34% 34%; background: var(--cor-tecla); cursor: pointer; transition: filter 200ms, transform 120ms; }
+.tecla:focus { outline: 0; box-shadow: 0 0 0 5px var(--cor-papel-claro); }
+.tecla.folha { --cor-tecla: var(--cor-musgo); }
+.tecla.flor { --cor-tecla: var(--cor-ferrugem); }
+.tecla.gota { --cor-tecla: var(--cor-azul); }
+.tecla.sol { --cor-tecla: var(--cor-oliva); }
+.simbolo { display: block; height: 62%; transition: transform 500ms ease-out; }
+.tecla svg, .tecla .simbolo img { display: block; height: 100%; margin: 0 auto; overflow: visible; }
+.tecla path { fill: var(--cor-papel-claro); stroke: var(--cor-marrom); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.tecla[data-convida="true"] { box-shadow: 0 0 0 10px var(--cor-papel-claro), 0 0 60px 24px rgba(255, 240, 190, 0.95); }
+.tecla[data-convida="true"] .simbolo { transform: scale(1.18); }
+/* Pedras pintadas: a própria arte é a tecla. */
+.tecla[data-arte="true"] { border: 0; border-radius: 50%; background: none; }
+.tecla[data-arte="true"] .simbolo { height: 100%; }
+.tecla[data-arte="true"] .simbolo img { width: 100%; object-fit: contain; object-position: center bottom; }
+.tecla[data-arte="true"]:focus { box-shadow: none; }
+.tecla[data-arte="true"]:focus .simbolo { filter: drop-shadow(0 0 0.6vh var(--cor-papel-claro)) drop-shadow(0 0 0.6vh var(--cor-papel-claro)); }
+.tecla[data-arte="true"][data-convida="true"] { box-shadow: none; }
+.tecla[data-arte="true"][data-convida="true"] .simbolo { transform: scale(1.08); filter: drop-shadow(0 0 1vh var(--cor-papel-claro)) drop-shadow(0 0 3vh var(--cor-luz)); }
+.tecla[data-arte="true"] .brilho { left: 50%; right: auto; top: auto; width: 100%; max-width: 44vh; height: 74%; margin-left: 0; border-radius: 50%; animation-name: brilha-pedra; }
+@keyframes brilha-pedra { from { opacity: 1; transform: translateX(-50%) scale(1.04); } to { opacity: 0; transform: translateX(-50%); } }
+.brilho { position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: inherit; background: rgba(255, 248, 215, 0.75); pointer-events: none; animation: brilha 650ms ease-out both; }
+@keyframes brilha { from { opacity: 1; transform: scale(1.04); } to { opacity: 0; transform: none; } }
+.tecla .folhinha path { fill: var(--cor-musgo); }
+.folhinha { position: absolute; left: 50%; top: 0; width: 7vh; height: 7vh; margin: -8.5vh 0 0 -3.5vh; pointer-events: none; animation: pousa 2600ms ease-out both; }
+@keyframes pousa { from { opacity: 0; transform: translate(6vh, -34vh) rotate(50deg); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+.amigo { position: absolute; left: 50%; bottom: 41vh; height: 36vh; width: 0; display: flex; justify-content: center; transition: left 600ms ease-in-out; }
+.amigo img { flex: none; height: 100%; }
+.amigo img[data-toca="true"] { animation: pulo-a 620ms ease-out; }
+/* A menina sobre as pedras. Fica dentro da fileira de teclas. */
+.menina-nas-pedras { position: absolute; z-index: 2; bottom: 11vh; width: 29vh; height: 32.6vh; margin-left: -14.5vh; transition: left 380ms ease-out; pointer-events: none; }
+.menina-nas-pedras svg { width: 100%; height: 100%; overflow: visible; }
+.tecla[data-aqui] .simbolo { filter: drop-shadow(0 0 0.5vh var(--cor-papel-claro)) drop-shadow(0 0 0.9vh var(--cor-papel-claro)) drop-shadow(0 0 2vh var(--cor-papel-claro)); }
+@media (prefers-reduced-motion: reduce) {
+  .folhinha, .amigo img[data-toca="true"] { animation: none; }
+  .brilho { animation-timing-function: step-end; }
+  .amigo, .simbolo, .escolha { transition: none; }
+}
+
+/* O mapa é a pintura inteira, sempre em 16:9, para a trilha cair no lugar certo. */
+.bosque, .trilha { position: absolute; left: 50%; bottom: 0; width: 100vw; max-width: 177.78vh; height: 56.25vw; max-height: 100vh; transform: translateX(-50%); background-size: 100% 100%; }
+/* A frase e a demonstração ficam no gramado calmo, à direita da trilha. */
+.mapa[data-lugar=""] > h1.fala { position: absolute; z-index: 2; left: 64vw; right: calc(var(--margem-tv) * 1.4); top: 44vh; width: -webkit-fit-content; width: fit-content; margin: 0 auto; font-size: 1.6em; }
+/* O lugar é a própria pintura: o botão só o contorna e diz o nome. */
+.lugar { position: absolute; padding: 0; border: 0; border-radius: 3em; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.lugar .nome { position: absolute; z-index: 1; left: 50%; bottom: 0; padding: 0.2em 0.8em; border: var(--borda); border-radius: 2em; background: var(--cor-papel-claro); font-size: 1.15em; line-height: 1.2; white-space: nowrap; transform: translate(-50%, 50%); transition: transform 200ms ease-out; }
+.lugar[data-letreiro="em-cima"] .nome { top: 0; bottom: auto; transform: translate(-50%, -50%); }
+.lugar:focus { outline: 0; box-shadow: 0 0 0 5px var(--cor-ferrugem), 0 0 0 12px var(--cor-papel-claro), 0 0 5vh 2vh rgba(255, 240, 190, 0.9); }
+.lugar:focus .nome { background: var(--cor-ferrugem); color: var(--cor-papel-claro); transform: translate(-50%, 50%) scale(1.15); }
+.lugar[data-letreiro="em-cima"]:focus .nome { transform: translate(-50%, -50%) scale(1.15); }
+.viajante { position: absolute; z-index: 2; width: 0; display: flex; justify-content: center; transform: translateY(-100%); transition: left linear, top linear, height linear; pointer-events: none; }
+.viajante > div { flex: none; height: 100%; }
+.viajante img { display: block; height: 100%; }
+.viajante .raposa { height: 100%; width: 24vh; }
+.mapa > .demonstracao { position: absolute; left: 64vw; bottom: var(--margem-tv); width: 24vh; height: 24vh; margin: 0; z-index: 3; }
+.mapa > .espelho-pequeno { z-index: 2; bottom: 4.5vh; width: 13vw; }
+.mapa > .canto-esquerdo { z-index: 3; }
+
+/* Festa na clareira. */
+.dancarino { position: relative; height: 100%; }
+.dancarino img + img { position: absolute; left: 0; top: 0; }
+.dancarino { --ciclo: var(--compasso, 1034ms); }
+.dancarino img { animation: quadro var(--ciclo) step-end infinite; }
+.dancarino img + img { opacity: 0; animation-delay: calc(var(--ciclo) / -2); }
+@keyframes quadro { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.item[data-entra="pendura"] .pose { animation: pendura 900ms ease-out; transform-origin: 50% 0; }
+@keyframes pendura { 0% { opacity: 0; transform: translateY(-60%) rotate(-6deg); } 60% { opacity: 1; transform: translateY(6%) rotate(3deg); } }
+.item[data-entra="abre"] .pose { animation: abre 1100ms ease-out; }
+@keyframes abre { from { transform: scaleX(0.05); } }
+.vaga-lumes { position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; }
+.vaga-lumes i { position: absolute; width: 1.4vh; height: 1.4vh; border-radius: 50%; background: var(--cor-luz); box-shadow: 0 0 2vh 0.8vh var(--cor-luz); animation: vagueia 5200ms ease-in-out infinite alternate; }
+@keyframes vagueia { 0% { opacity: 0.15; } 50% { opacity: 1; } 100% { opacity: 0.3; transform: translate(5vh, -6vh); } }
+@media (prefers-reduced-motion: reduce) { .vaga-lumes i, .item[data-entra] .pose, .dancarino img { animation: none; } }
+
+/* Dança dos Amigos e Estátua Musical. */
+.professora[data-passo="pulinhos"] { animation: salta var(--ciclo) ease-in-out infinite; }
+@keyframes salta { 0% { transform: none; } 25% { transform: translateY(-14%); } 50%, 100% { transform: none; } }
+.demonstracao .professora { position: absolute; left: 0; right: 0; bottom: 11%; height: 78%; }
+.danca .demonstracao .professora img { left: 0; right: 0; bottom: 0; height: 100%; animation: quadro var(--ciclo) step-end infinite; }
+.danca .demonstracao .professora img:last-child { animation-delay: calc(var(--ciclo) / -2); }
+.danca[data-fase="estatua"] .item, .danca[data-fase="estatua"] .dancarino, .danca[data-fase="estatua"] .dancarino img { animation-play-state: paused; }
+.passarinho { position: absolute; z-index: 2; left: 50%; top: 12.5%; height: 14%; opacity: 0; transform: translate(60vh, -30vh); transition: transform 1800ms ease-in-out, opacity 500ms; }
+.passarinho[data-pousado="true"] { opacity: 1; transform: translateX(-50%); }
+/* Sem animações, a demonstração continua: sem ela não há o que copiar. */
+@media (prefers-reduced-motion: reduce) { .dancarino.professora img { animation: quadro var(--ciclo) step-end infinite; } .professora[data-passo], .item[data-danca="true"] { animation: none; } .passarinho { transition: none; } }
+/* Lugar com quatro brincadeiras ou mais: duas filas. */
+.escolhas[data-muitas="true"] { flex-wrap: wrap; width: 94vw; margin-top: 2vh; }
+.escolhas[data-muitas="true"] .escolha { width: 28vw; margin: 1.2vh 1vw; flex-direction: row; align-items: center; }
+.escolhas[data-muitas="true"] .vista { flex: none; width: 12vw; height: 29vh; padding-top: 2vh; }
+.escolhas[data-muitas="true"] .vista img { height: 25vh; }
+.escolhas[data-muitas="true"] .nome { flex: 1; }
+/* Mais de seis: quatro por fila, com o nome embaixo da figura. */
+.escolhas[data-fila-de-quatro="true"] .escolha { width: 21vw; margin: 1vh 1vw; flex-direction: column; }
+.escolhas[data-fila-de-quatro="true"] .vista { width: 100%; height: 25vh; }
+.escolhas[data-fila-de-quatro="true"] .vista img { height: 22vh; }
+.escolhas[data-fila-de-quatro="true"] .nome { flex: none; }
+/* Mais de oito: cinco por fila. */
+.escolhas[data-fila-de-cinco="true"] .escolha { width: 17.2vw; margin: 1vh 0.7vw; }
+
+/* Eco Musical: uma pedra grande, as pedrinhas do amigo de um lado e as da criança do outro. */
+.eco .teclas { left: 33vw; right: 33vw; }
+.eco .canto-direito .botao-de-novo img { height: 11vh; }
+.eco .canto-direito .botao-de-novo { margin-right: 1vw; }
+.batidas { position: absolute; z-index: 1; bottom: 24vh; width: 27vw; display: flex; flex-wrap: wrap-reverse; }
+.batidas[data-quem="amigo"] { right: 64vw; justify-content: flex-end; }
+.batidas[data-quem="crianca"] { left: 64vw; }
+.batidas img { width: 8vw; margin: 0.4vh 0.4vw; animation: batida-chega 350ms ease-out both; }
+@keyframes batida-chega { from { opacity: 0; transform: scale(0.3); } }
+@media (prefers-reduced-motion: reduce) { .batidas img { animation: none; } }
+
+/* Jardim dos Sons: o canteiro fica no gramado, entre os instrumentos e as pedras. */
+.canteiro { position: absolute; left: 5vw; right: 5vw; bottom: 0; height: 0; }
+.flor-nasce { position: absolute; bottom: 31vh; height: 17vh; width: 0; display: flex; justify-content: center; transform-origin: 50% 100%; animation: nasce 900ms ease-out both; }
+.flor-nasce[data-fila="fundo"] { bottom: 39vh; height: 14vh; }
+.flor-nasce[data-fila="frente"] { z-index: 1; }
+.flor-nasce svg, .flor-nasce img { flex: none; height: 100%; }
+.flor-nasce .caule { fill: var(--cor-musgo); stroke: var(--cor-musgo); stroke-width: 3; stroke-linecap: round; }
+.flor-nasce ellipse, .flor-nasce circle { stroke: var(--cor-marrom); stroke-width: 1.6; }
+.flor-nasce circle { fill: var(--cor-oliva); }
+@keyframes nasce { 0% { transform: scale(0); } 65% { transform: scale(1.12, 1.18); } 100% { transform: none; } }
+.piano[data-modo="jardim"] .passarinho { top: 21%; left: 70.5%; }
+@media (prefers-reduced-motion: reduce) { .flor-nasce { animation: none; } }
+
+/* Orquestra do Bosque: cada amigo atrás da sua pedra. Quem toca dança a 72 batidas por minuto. */
+.orquestra { --compasso: 1667ms; }
+.musicos { position: absolute; left: 5vw; right: 5vw; bottom: 38vh; height: 33vh; display: flex; }
+.musico { flex: 1; display: flex; justify-content: center; margin: 0 1vw; transform: scale(0.88); transform-origin: 50% 100%; transition: transform 500ms ease-out; }
+.musico[data-toca="true"] { transform: none; }
+.musico > img, .musico .dancarino img { height: 100%; flex: none; }
+.medalhao { position: relative; display: block; width: 29vh; height: 29vh; margin: 2vh auto 0; overflow: hidden; border: var(--borda); border-width: 6px; border-radius: 50%; }
+.orquestra .medalhao img { position: absolute; max-width: none; height: auto; margin: 0; }
+.orquestra .tecla[data-tocando="true"] .simbolo { transform: scale(1.06); filter: drop-shadow(0 0 1vh var(--cor-papel-claro)) drop-shadow(0 0 3vh var(--cor-luz)); }
+.orquestra .canto-direito { display: flex; align-items: center; }
+.orquestra .canto-direito .botao { margin: 0 1.5vw 0 0; background: var(--cor-papel-claro); }
+@media (prefers-reduced-motion: reduce) { .musico { transition: none; } }
+
+/* Maestro Mirim: a menina rege no meio, com dois amigos de cada lado. Esperando, ela mostra o gesto. */
+.maestro { --compasso: 1667ms; }
+.maestro .musicos { left: 4vw; right: 7vw; bottom: 34vh; height: 31vh; }
+.maestro .musico:nth-child(2) { margin-right: 13vw; }
+.maestro .musico:nth-child(3) { margin-left: 13vw; }
+.maestro[data-volume="suave"] .musico[data-toca="true"] { transform: scale(0.94); }
+.maestro[data-volume="suave"] .dancarino { --ciclo: 3334ms; }
+.regente { position: absolute; z-index: 1; left: 50%; bottom: 17vh; width: 53vh; height: 60vh; margin-left: -26.5vh; pointer-events: none; }
+.regente img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.maestro[data-volume="cheio"] .regente img:first-child, .maestro[data-volume="suave"] .regente img:last-child, .maestro[data-fim="true"] .regente img:first-child { opacity: 0; }
+.maestro[data-volume="silencio"][data-fim="false"] .regente img:first-child { animation: descansa 3600ms step-end infinite; }
+.maestro[data-volume="silencio"][data-fim="false"] .regente img:last-child { opacity: 0; animation: demonstra 3600ms step-end infinite; }
+.comandos { position: absolute; z-index: 2; left: 0; right: 0; bottom: 5vh; display: flex; justify-content: center; }
+.comandos .botao { margin: 0 1.5vw; }
+
+/* Imite os bichinhos: o bicho da vez faz o gesto junto com o desenho da menina. O gesto acontece na primeira metade do ciclo. */
+.bicho { transition-duration: 900ms; }
+.bicho-parado, .gesto { height: 100%; transform-origin: 50% 100%; }
+.gesto[data-gesto="asas"] { animation: voa var(--ciclo) ease-in-out infinite; }
+.gesto[data-gesto="pulinhos"] { animation: pula-junto var(--ciclo) ease-in-out infinite; }
+.gesto[data-gesto="bolinha"] { animation: encolhe var(--ciclo) ease-in-out infinite; }
+.gesto[data-gesto="bracos"] { animation: espreguica var(--ciclo) ease-in-out infinite; }
+.gesto[data-gesto="marcha"], .gesto[data-gesto="balanco"] { animation: gingado var(--ciclo) ease-in-out infinite; }
+@keyframes voa { 0%, 100% { transform: none; } 25% { transform: translateY(-45%) rotate(-7deg); } 60% { transform: translateY(4%) rotate(3deg); } }
+@keyframes pula-junto { 0%, 50%, 100% { transform: none; } 25% { transform: translateY(-16%); } 75% { transform: scale(1.05, 0.93); } }
+@keyframes encolhe { 0%, 60%, 100% { transform: none; } 12%, 42% { transform: scale(1.08, 0.6); } }
+@keyframes espreguica { 0%, 60%, 100% { transform: none; } 12%, 42% { transform: scale(0.94, 1.12); } }
+@keyframes gingado { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+/* No fim de uma música há três escolhas, na mesma linha. */
+.piano[data-musica]:not([data-musica=""]) .sobreposicao .cartao { width: auto; max-width: 88vw; }
+.piano[data-musica]:not([data-musica=""]) .sobreposicao .linha { flex-wrap: nowrap; justify-content: center; }
+.piano[data-musica]:not([data-musica=""]) .sobreposicao .botao-arte img { width: auto; height: 18vh; }
+
+/* Cantinho do Sossego: tudo devagar. */
+.raposa-descansa { position: absolute; left: 9vw; bottom: 9vh; height: 25vh; }
+.quem-descansa { position: absolute; left: 50%; bottom: 6vh; width: 54vh; height: 62vh; transform: translateX(-50%); }
+.quem-descansa > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; transition: opacity 1200ms ease-in-out; }
+.folha-calma { position: absolute; left: 17vw; bottom: 13vh; width: 20vh; height: 20vh; }
+.da-folha .raposa-descansa { left: auto; right: 10vw; bottom: 7vh; }
+.folha-calma img { width: 100%; height: 100%; object-fit: contain; transition: filter 1200ms; }
+.folha-calma[data-brilha="true"] > * { filter: drop-shadow(0 0 3vh var(--cor-luz)); }
+.sons-escolhas { position: absolute; left: 0; right: 0; bottom: 12vh; display: flex; justify-content: center; padding-left: 21vw; }
+.som { display: flex; flex-direction: column; width: 15.5vw; margin: 0 0.9vw; padding: 2vh 0 1.4vh; border: var(--borda); border-width: 6px; border-radius: var(--raio); background: var(--cor-papel-claro); color: inherit; font: inherit; font-weight: 600; cursor: pointer; align-items: center; transition: transform 600ms ease-out, box-shadow 600ms; }
+.som .figura { height: 20vh; display: flex; align-items: center; justify-content: center; }
+.som .figura > img { height: 19vh; max-width: 13vw; object-fit: contain; }
+.som .medalhao { width: 19vh; height: 19vh; margin: 0; }
+.som .medalhao img { position: absolute; height: 230%; left: -10%; top: -75%; max-width: none; }
+.som .nome { font-size: 1.15em; line-height: 1.5; }
+.som[aria-pressed="true"] { transform: translateY(-2.5vh); box-shadow: 0 0 5vh 1.5vh var(--cor-luz); }
+.som:focus { outline: 6px solid var(--cor-ferrugem); outline-offset: 4px; }
+.sons .passarinho { left: 50%; top: 24%; }
+.chuvinha, .folhas-ao-vento { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; pointer-events: none; }
+.chuvinha i { position: absolute; top: -8vh; width: 0.5vh; height: 5vh; border-radius: 1vh; background: var(--cor-azul); opacity: 0.8; animation: chuvisca 2600ms linear infinite; }
+@keyframes chuvisca { to { transform: translateY(115vh); } }
+.folhas-ao-vento img { position: absolute; left: -9vh; width: 6vh; height: 6vh; object-fit: contain; animation: passeia 10200ms linear infinite; }
+@keyframes passeia { 50% { transform: translate(52vw, 7vh) rotate(150deg); } to { transform: translate(108vw, -3vh) rotate(320deg); } }
+@media (prefers-reduced-motion: reduce) { .chuvinha, .folhas-ao-vento { display: none; } .quem-descansa > *, .som { transition: none; } }
+
+/* Boa noite, amigos. */
+.turma { position: absolute; left: 7vw; right: 7vw; bottom: 9vh; height: 44vh; display: flex; align-items: flex-end; }
+.amigo-da-noite { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.amigo-da-noite > img { height: 40vh; max-width: 19vw; object-fit: contain; object-position: bottom; animation: surge 1800ms ease-out both; }
+.amigo-da-noite[data-dorme="true"] > img { height: 24vh; }
+.amigo-da-noite[data-dorme="true"]:not([data-quem="raposa"]) > img { max-width: 16vw; margin-right: 3vw; }
+.amigo-da-noite[data-quem="raposa"] > img, .amigo-da-noite[data-dorme="true"] > img { transform: scaleX(-1); }
+.noite .fala span, .luzes .fala span, .alongar .fala span { white-space: nowrap; }
+@keyframes surge { from { opacity: 0; } }
+.lanterna-da-noite { position: absolute; right: -2vw; bottom: -2vh; width: 11vh; height: 15vh; padding: 0; border: 0; border-radius: var(--raio); background: none; cursor: pointer; z-index: 1; }
+.lanterna-da-noite img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+.lanterna-da-noite .acesa { filter: drop-shadow(0 0 3vh var(--cor-luz)); transition: opacity 2200ms ease-in-out; }
+.lanterna-da-noite[aria-pressed="true"] .acesa { opacity: 0; }
+.lanterna-da-noite:focus { outline: 4px solid var(--cor-luz); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .amigo-da-noite > img { animation: none; } }
+
+/* Alongamento dos amigos: a menina no meio mostra, quem fala se balança. */
+.roda { position: absolute; left: 5vw; right: 5vw; bottom: 8vh; height: 66vh; }
+.amigo-da-roda { position: absolute; bottom: 0; height: 34vh; max-width: 17vw; object-fit: contain; object-position: bottom; transform-origin: bottom; transition: scale 1600ms ease-in-out; }
+.amigo-da-roda[data-quem="raposa"] { left: 0; }
+.amigo-da-roda[data-quem="ourico"] { left: 14.5vw; bottom: 3vh; }
+.amigo-da-roda[data-quem="coelhinha"] { right: 16vw; bottom: 3vh; transform: scaleX(-1); }
+.amigo-da-roda[data-quem="ursinho"] { right: 0; transform: scaleX(-1); }
+.amigo-da-roda[data-fala="true"] { scale: 1.12; animation: balanco-calmo 4800ms ease-in-out infinite; }
+.menina-da-roda { position: absolute; left: 50%; bottom: 0; height: 62vh; aspect-ratio: 8 / 9; translate: -50%; transform-origin: bottom; }
+.menina-da-roda img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; opacity: 0; transition: opacity 1100ms ease-in-out; }
+.menina-da-roda img[data-visivel="true"] { opacity: 1; }
+.menina-da-roda[data-pose="crianca.ARMS_EXTENDED"] { animation: balanco-calmo 3200ms ease-in-out infinite; }
+@keyframes balanco-calmo { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
+@media (prefers-reduced-motion: reduce) { .amigo-da-roda, .menina-da-roda { animation: none !important; } }
+
+/* Luzes do fim de tarde: o céu escurece devagar e as lanternas se acendem. */
+.anoitecer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 7s linear; }
+.raposa-da-tarde { position: absolute; left: 40%; bottom: 12vh; height: 40vh; }
+.luzes .lanterna-da-noite { right: auto; bottom: auto; width: 14vh; height: 19vh; translate: -50%; }
+.luzes .lanterna-da-noite .acesa { opacity: 0; }
+.luzes .lanterna-da-noite[aria-pressed="true"] .acesa { opacity: 1; }
+
+/* Plantar e regar: o canteiro no meio, a criança à esquerda e a coelhinha à direita. */
+.covinha { position: absolute; bottom: 17.5vh; width: 10vw; height: 11.5vh; padding: 0; border: 0; border-radius: 50%; background: none; transform: translateX(-50%); cursor: pointer; z-index: 2; transition: left 900ms ease-in-out; }
+.covinha:focus { outline: 0; }
+.covinha[data-convida="true"] { box-shadow: 0 0 4vh 1.4vh var(--cor-luz); }
+.covinha[data-convida="true"]:focus { box-shadow: 0 0 0 0.6vh var(--cor-papel-claro), 0 0 4vh 1.4vh var(--cor-luz); }
+.covinha > * { position: absolute; left: 50%; transform: translateX(-50%); object-fit: contain; }
+.sementinha { bottom: 4vh; height: 11vh; animation: espera-na-mao 1800ms ease-in-out infinite alternate; }
+@keyframes espera-na-mao { from { bottom: 8vh; } to { bottom: 10vh; } }
+.plantar[data-fase="fazendo"] .sementinha { animation: entra-na-terra 1500ms ease-in both; }
+@keyframes entra-na-terra { from { bottom: 9vh; opacity: 1; } 75% { bottom: 1vh; opacity: 1; } to { bottom: 0; opacity: 0; } }
+.montinho { bottom: 3.5vh; width: 7vw; height: 5vh; border-radius: 50% 50% 40% 40% / 90% 90% 20% 20%; background: var(--cor-marrom); box-shadow: inset 0 -1vh 0 rgba(0, 0, 0, 0.18); }
+.brotinho { bottom: 4vh; height: 15vh; transform-origin: 50% 100%; animation: brotinho-nasce 900ms ease-out both; }
+@keyframes brotinho-nasce { from { transform: translateX(-50%) scale(0.1); } to { transform: translateX(-50%) scale(1); } }
+.covinha > .regador { left: calc(50% - 10vh); bottom: 17vh; height: 17vh; transform: translateX(-50%); }
+.plantar[data-fase="fazendo"] .regador { animation: rega 1300ms ease-in-out infinite alternate; }
+@keyframes rega { from { rotate: 0deg; } to { rotate: 9deg; } }
+.covinha > .gotinhas { bottom: 6vh; height: 12vh; animation: pinga 800ms ease-in infinite; }
+@keyframes pinga { from { bottom: 17vh; opacity: 0; } 30% { opacity: 1; } to { bottom: 4vh; opacity: 0; } }
+.flor-do-jardim { position: absolute; bottom: 21vh; height: 28vh; transform: translateX(-50%); transform-origin: 50% 100%; animation: nasce-flor 1100ms ease-out both; }
+@keyframes nasce-flor { from { transform: translateX(-50%) scale(0.2); } 70% { transform: translateX(-50%) scale(1.06); } to { transform: translateX(-50%) scale(1); } }
+.sol-do-jardim { position: absolute; right: 8vw; top: -30vh; width: 22vh; height: 22vh; object-fit: contain; transition: top 1800ms ease-out, scale 1200ms, filter 1200ms; }
+.sol-do-jardim.espia { top: -7vh; }
+.sol-do-jardim.brilha { top: 9vh; scale: 1.15; filter: drop-shadow(0 0 4vh var(--cor-luz)); }
+.quem-planta { position: absolute; left: 1vw; bottom: 5vh; width: 52vh; height: 58vh; }
+.quem-planta > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.menina-que-planta img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.menina-que-planta img:last-child { opacity: 0; }
+.menina-que-planta[data-mostra="true"] img:first-child { animation: descansa 3600ms step-end infinite; }
+.menina-que-planta[data-mostra="true"] img:last-child { animation: demonstra 3600ms step-end infinite; }
+.menina-que-planta[data-faz="true"] img:first-child { opacity: 0; }
+.menina-que-planta[data-faz="true"] img:last-child { opacity: 1; }
+.plantar > .demonstracao { position: absolute; left: 50vw; top: 21.5vh; width: 25vh; height: 25vh; margin: 0; }
+.coelhinha-jardineira { position: absolute; right: 7vw; bottom: 8vh; height: 42vh; max-width: 18vw; object-fit: contain; object-position: bottom; transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) { .sementinha, .regador, .brotinho, .flor-do-jardim { animation: none !important; } }
+
+/* Conte comigo: o mesmo canteiro; as flores balançam uma por uma e dançam com pulos a mais. */
+/* Só a flor nova nasce: sem isso, ela nasceria de novo toda vez que parasse de balançar. */
+.contar .flor-do-jardim { height: 26vh; animation: none; }
+.contar .flor-do-jardim[data-nova="true"] { animation: nasce-flor 600ms ease-out both; }
+.contar .flor-do-jardim[data-balanca="true"] { animation: balanca-flor 700ms ease-in-out; filter: drop-shadow(0 0 2.5vh var(--cor-luz)); }
+@keyframes balanca-flor { 0%, 100% { transform: translateX(-50%); } 40% { transform: translateX(-50%) scale(1.22) rotate(-7deg); } 75% { transform: translateX(-50%) scale(1.14) rotate(7deg); } }
+.contar .flor-do-jardim[data-danca="0"] { animation: danca-flor-a 800ms ease-in-out 2; }
+.contar .flor-do-jardim[data-danca="1"] { animation: danca-flor-b 800ms ease-in-out 2; }
+@keyframes danca-flor-a { 0%, 100% { transform: translateX(-50%); } 50% { transform: translateX(-50%) rotate(8deg); } }
+@keyframes danca-flor-b { 0%, 100% { transform: translateX(-50%); } 50% { transform: translateX(-50%) rotate(-8deg); } }
+.menina-que-pula img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.menina-que-pula img:last-child { opacity: 0; }
+.menina-que-pula[data-convida="true"] img:first-child { animation: descansa-pulo 1500ms step-end infinite; }
+.menina-que-pula[data-convida="true"] img:last-child { animation: demonstra-pulo 1500ms ease-out infinite; }
+.menina-que-pula[data-pulo="true"] img:first-child { animation: descansa-pulo 900ms step-end; }
+.menina-que-pula[data-pulo="true"] img:last-child { animation: demonstra-pulo 900ms ease-out; }
+.contar .coelhinha-jardineira[data-pula="0"] { animation: pulinho-a 500ms ease-out; }
+.contar .coelhinha-jardineira[data-pula="1"] { animation: pulinho-b 500ms ease-out; }
+@keyframes pulinho-a { 45% { translate: 0 -7vh; } }
+@keyframes pulinho-b { 45% { translate: 0 -7vh; } }
+@media (prefers-reduced-motion: reduce) { .contar .flor-do-jardim, .contar .coelhinha-jardineira { animation: none !important; } }
+
+/* Grande e pequeno: ursinho e porco-espinho à direita; o par em cima do canteiro. */
+.amigo-grande, .amigo-pequena { position: absolute; object-fit: contain; object-position: bottom; transform: scaleX(-1); }
+/* Perto da proporção das outras telas: o ursinho é maior, sem virar gigante. */
+.amigo-grande { right: 1vw; bottom: 9vh; height: 56vh; width: 24vw; }
+.amigo-pequena { right: 20vw; bottom: 5vh; height: 36vh; width: 16vw; animation: chega-pequeno 700ms ease-out; }
+@keyframes chega-pequeno { from { translate: 0 30vh; } }
+.amigo-grande[data-danca="true"], .amigo-pequena[data-danca="true"] { animation: amigo-danca 700ms ease-in-out infinite alternate; }
+/* O desenho dançando é mais largo: com mais espaço, cada um continua do seu tamanho. */
+.amigo-grande[data-danca="true"] { right: -3vw; width: 34vw; height: 58vh; }
+.amigo-pequena[data-danca="true"] { right: 18vw; width: 20vw; height: 37vh; }
+@keyframes amigo-danca { from { rotate: -3deg; } to { rotate: 4deg; } }
+.convite-amigo { position: absolute; padding: 0; border: 0; background: none; border-radius: 5vh; cursor: pointer; z-index: 2; }
+.convite-grande { right: 3vw; bottom: 7vh; width: 21vw; height: 58vh; }
+.convite-pequena { right: 20vw; bottom: 3.5vh; width: 16vw; height: 39vh; }
+.coisa { position: absolute; padding: 0; border: 0; border-radius: 4vh; background: none; cursor: pointer; z-index: 1; animation: aparece-coisa 600ms ease-out; }
+@keyframes aparece-coisa { from { opacity: 0; } }
+.coisa-grande { left: 27vw; bottom: 19vh; width: 21vw; height: 46vh; }
+.coisa-pequena { left: 51vw; bottom: 19vh; width: 9vw; height: 17vh; }
+.coisa img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; transition: opacity 500ms; }
+.convite-amigo:focus, .coisa:focus { outline: 0; }
+.convite-amigo[data-convida="true"], .coisa[data-convida="true"] { box-shadow: 0 0 4vh 1.2vh var(--cor-luz); }
+.convite-amigo[data-convida="true"]:focus, .coisa[data-convida="true"]:focus { box-shadow: 0 0 0 0.7vh var(--cor-papel-claro), 0 0 4vh 1.4vh var(--cor-luz); }
+.coisa[data-danca="true"] img { animation: danca-coisa 520ms ease-in-out infinite alternate; }
+@keyframes danca-coisa { from { transform: rotate(-9deg) translateY(0); } to { transform: rotate(9deg) translateY(-6%); } }
+.menina-que-mostra img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.menina-que-mostra img:not(:first-child) { opacity: 0; }
+.menina-que-mostra[data-quantas="1"] img:first-child { animation: descansa 3600ms step-end infinite; }
+.menina-que-mostra[data-quantas="1"] img:last-child { animation: demonstra 3600ms step-end infinite; }
+.menina-que-mostra[data-quantas="2"] img { animation: um-de-cada 6000ms step-end infinite; }
+.menina-que-mostra[data-quantas="2"] img:first-child { animation-name: entre-os-dois; }
+.menina-que-mostra[data-quantas="2"] img:last-child { animation-delay: -3000ms; }
+@keyframes um-de-cada { 0% { opacity: 0; } 12% { opacity: 1; } 42% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes entre-os-dois { 0% { opacity: 1; } 12% { opacity: 0; } 42% { opacity: 1; } 62% { opacity: 0; } 92% { opacity: 1; } 100% { opacity: 1; } }
+.menina-que-mostra[data-faz="true"] img:first-child { animation: none; opacity: 0; }
+.menina-que-mostra[data-faz="true"] img:last-child { animation: none; opacity: 1; }
+.dois-gestos .demonstracao { position: absolute; top: 21.5vh; width: 22vh; height: 22vh; margin: 0; }
+.dois-gestos .demonstracao:first-child { left: 49vw; }
+.dois-gestos .demonstracao:last-child { left: 63vw; }
+@media (prefers-reduced-motion: reduce) { .amigo-grande, .amigo-pequena, .coisa, .coisa img { animation: none !important; } }
+
+/* Cores do bosque: três flores separadas; a criança anda até o lado de uma delas. */
+.flor-que-chama { position: absolute; bottom: 20vh; width: 15vw; height: 38vh; padding: 0; border: 0; border-radius: 4vh; background: none; transform: translateX(-50%); cursor: pointer; animation: flor-aparece 700ms ease-out; }
+@keyframes flor-aparece { from { opacity: 0; } }
+.flor-que-chama:focus { outline: 0; box-shadow: 0 0 0 0.6vh var(--cor-papel-claro); }
+.flor-que-chama > img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; }
+.flor-que-chama[data-brilha="true"] > img { animation: flor-brilha 1300ms ease-in-out infinite alternate; }
+@keyframes flor-brilha { from { filter: drop-shadow(0 0 1vh var(--cor-luz)); } to { filter: drop-shadow(0 0 3vh var(--cor-luz)) drop-shadow(0 0 1.5vh var(--cor-luz)); transform: scale(1.06); } }
+.flor-que-chama[data-danca="true"] > img { animation: danca-coisa 520ms ease-in-out infinite alternate; }
+.quem-passeia { position: absolute; bottom: 3vh; width: 43vh; height: 48vh; transform: translateX(-50%); transition: left 900ms ease-in-out; pointer-events: none; }
+.quem-passeia svg, .menina-que-anda, .menina-que-anda img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.quem-passeia svg { overflow: visible; }
+.menina-que-anda[data-esquerda="true"] { transform: scaleX(-1); }
+.menina-que-anda img { object-fit: contain; object-position: bottom; }
+.menina-que-anda img:nth-child(1) { animation: passo-a 900ms step-end both; }
+.menina-que-anda img:nth-child(2) { animation: passo-b 900ms step-end both; }
+.menina-que-anda img:nth-child(3) { animation: chega-e-para 900ms step-end both; }
+@keyframes passo-a { 0% { opacity: 1; } 25% { opacity: 0; } 50% { opacity: 1; } 75% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes passo-b { 0% { opacity: 0; } 25% { opacity: 1; } 50% { opacity: 0; } 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes chega-e-para { 0% { opacity: 0; } 100% { opacity: 1; } }
+.raposa-das-cores { position: absolute; right: 1.5vw; bottom: 5vh; height: 38vh; width: 14vw; object-fit: contain; object-position: bottom; }
+.raposa-das-cores[data-feliz="true"] { animation: raposa-feliz 600ms ease-in-out infinite alternate; }
+@keyframes raposa-feliz { from { translate: 0 0; } to { translate: 0 -2vh; } }
+@media (prefers-reduced-motion: reduce) { .flor-que-chama, .flor-que-chama img, .raposa-das-cores { animation: none !important; } .quem-passeia { transition: none; } }
+
+/* Formas escondidas: um monte de folhas cobre cada surpresa e se abre para os lados. */
+/* Elas ficam no meio dos arbustos, acima da criança: nenhuma forma pode ser coberta. */
+.cores:not([data-jogo="cores"]) .flor-que-chama { bottom: 42vh; height: 30vh; width: 16vw; }
+.cores:not([data-jogo="cores"]) .quem-passeia { width: 34vh; height: 38vh; }
+.cores[data-jogo="formas"] .raposa-das-cores[data-feliz="false"] { scale: -1 1; }
+.cores[data-jogo="formas"] > .demonstracao { left: calc(51vw - 15vh); top: 63vh; width: 30vh; height: 30vh; }
+.cores[data-jogo="formas"] .flor-que-chama > img { transition: scale 500ms ease-out 200ms; transform-origin: 50% 60%; object-position: center; }
+.flor-que-chama[data-fechada="true"] > img { scale: 0; }
+.monte-de-folhas { position: absolute; inset: 0; pointer-events: none; }
+.monte-de-folhas img { position: absolute; left: 50%; top: 50%; width: 9vw; height: 9vw; margin: -4.5vw 0 0 -4.5vw; animation: none; transform: none; translate: var(--x) var(--y); rotate: var(--g); transition: translate 800ms ease-out, opacity 800ms ease-in; }
+.monte-de-folhas img:nth-child(1) { --x: -4vw; --y: 6vh; --g: -50deg; --fora: -9vw; }
+.monte-de-folhas img:nth-child(2) { --x: 4vw; --y: 6vh; --g: 60deg; --fora: 9vw; }
+.monte-de-folhas img:nth-child(3) { --x: 0vw; --y: 7vh; --g: 10deg; --fora: -7vw; }
+.monte-de-folhas img:nth-child(4) { --x: -3.6vw; --y: 0vh; --g: 20deg; --fora: -10vw; }
+.monte-de-folhas img:nth-child(5) { --x: 3.6vw; --y: 0vh; --g: -25deg; --fora: 10vw; }
+.monte-de-folhas img:nth-child(6) { --x: 0vw; --y: 1vh; --g: 80deg; --fora: 7vw; }
+.monte-de-folhas img:nth-child(7) { --x: -2vw; --y: -6vh; --g: -20deg; --fora: -8vw; }
+.monte-de-folhas img:nth-child(8) { --x: 2vw; --y: -6vh; --g: 35deg; --fora: 8vw; }
+.monte-de-folhas img:nth-child(9) { --x: 0vw; --y: 3vh; --g: -70deg; --fora: -6vw; }
+.flor-que-chama[data-fechada="false"] .monte-de-folhas img { translate: var(--fora) var(--y); opacity: 0; }
+.flor-que-chama[data-vez="true"] .monte-de-folhas { animation: folhas-mexem 700ms ease-in-out infinite alternate; }
+@keyframes folhas-mexem { from { rotate: -3deg; } to { rotate: 3deg; scale: 1.05; } }
+.menina-que-abre, .menina-que-abre img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.menina-que-abre img { object-fit: contain; object-position: bottom; }
+@media (prefers-reduced-motion: reduce) { .flor-que-chama[data-vez="true"] .monte-de-folhas { animation: none; } .monte-de-folhas img { transition: none; } }
+
+/* Onde cada coisa mora?: o bichinho vai ao lado da criança e entra em casa quando ela abaixa. */
+.cores[data-jogo="casas"] .flor-que-chama { width: 19vw; }
+.cores[data-jogo="casas"] .flor-que-chama > img { object-position: center; }
+.cores[data-jogo="casas"] > .demonstracao { left: 2vw; top: 24vh; width: 25vh; height: 25vh; }
+.cores[data-jogo="casas"] .raposa-das-cores[data-feliz="false"] { scale: -1 1; }
+.cores[data-jogo="casas"] .raposa-das-cores { height: 46vh; width: 17vw; right: 0.5vw; }
+.cores[data-jogo="casas"] .raposa-das-cores[data-feliz="true"] { height: 44vh; width: 20vw; right: 0.8vw; object-position: right bottom; }
+.bichinho { position: absolute; transform: translateX(-50%); transition: left 900ms ease-in-out, bottom 900ms ease-in-out, height 900ms ease-in-out; animation: bichinho-flutua 1200ms ease-in-out infinite alternate; pointer-events: none; }
+.bichinho[data-em-casa="true"] { animation: none; }
+@keyframes bichinho-flutua { from { translate: 0 0.6vh; } to { translate: 0 -1vh; } }
+@media (prefers-reduced-motion: reduce) { .bichinho { animation: none; transition: none; } }
+
+/* Poses do bosque: a menina no meio, o amigo que ensina à direita e a demonstração à esquerda. */
+.menina-das-poses { position: absolute; left: 50%; bottom: 5vh; width: min(58vh, 100vw); aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 6vh; background: none; transform: translateX(-50%); cursor: pointer; }
+.menina-das-poses:focus { outline: 0; }
+.poses[data-pose="flamingo"] .menina-das-poses { bottom: 10vh; }
+.menina-parada, .menina-na-pose { position: absolute; left: 0; bottom: 0; width: 100%; opacity: 0; transition: opacity 350ms ease-in-out; }
+.menina-parada[data-visivel="true"], .menina-na-pose[data-visivel="true"] { opacity: 1; }
+.menina-parada, .menina-na-pose[data-qual="sapinho"] { height: 90%; }
+.menina-parada svg, .menina-parada img { width: 100%; height: 100%; overflow: visible; object-fit: contain; object-position: bottom; }
+.menina-na-pose { height: 100%; object-fit: contain; object-position: bottom; }
+.madrugada { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 600ms linear; }
+.sol-que-nasce { position: absolute; left: 50%; top: 12vh; width: 52vh; height: 52vh; object-fit: contain; transition: transform 900ms ease-out; }
+.laguinho-do-flamingo { position: absolute; left: 50%; bottom: 0; width: 78vh; height: 28vh; object-fit: contain; transform: translateX(-50%); transition: filter 600ms linear; }
+.folha-que-nasce { position: absolute; width: 8vh; height: 8vh; margin-left: -4vh; object-fit: contain; transition: scale 600ms ease-out, opacity 600ms ease-out; }
+.passarinho-que-pousa { position: absolute; left: 80%; bottom: 60vh; width: 12vh; height: 12vh; object-fit: contain; object-position: bottom; opacity: 0; transform: translate(40vh, -40vh); transition: transform 1600ms ease-out, opacity 400ms linear; }
+.passarinho-que-pousa[data-pousou="true"] { opacity: 1; transform: none; }
+.vaga-lumes .vaga-lume-timido { width: 3.6vh; height: 3.6vh; background: var(--cor-papel-claro); box-shadow: 0 0 2vh 1vh var(--cor-luz), 0 0 6vh 3vh var(--cor-luz); animation: none; transition: left 1600ms ease-in-out, top 1600ms ease-in-out; }
+.ceu-que-acende i { position: absolute; width: 1.5vh; height: 1.5vh; border-radius: 50%; background: var(--cor-luz); box-shadow: 0 0 2vh 0.7vh var(--cor-luz); opacity: 0; transition: opacity 900ms ease-out; }
+.ceu-que-acende i[data-acesa="true"] { opacity: 1; }
+.amigo-das-poses { position: absolute; right: 4vw; bottom: 5vh; width: 20vw; height: 42vh; object-fit: contain; object-position: bottom; }
+.poses > .demonstracao { position: absolute; left: 6vw; bottom: 9vh; width: 38vh; height: 38vh; margin: 0; }
+.poses > .demonstracao img { max-width: 92%; object-fit: contain; object-position: bottom; }
+.poses > .demonstracao:not([data-qual="sapinho"]) img:last-child { bottom: 7%; height: 87%; }
+@media (orientation: portrait) { .poses > .demonstracao { left: 3vw; bottom: 2vh; width: 17vh; height: 17vh; border-width: 4px; } }
+@media (prefers-reduced-motion: reduce) { .sol-que-nasce, .passarinho-que-pousa, .vaga-lumes .vaga-lume-timido { transition: none; } }
+
+/* Espelho dos Amigos: a coelhinha e a menina lado a lado, indo para o mesmo lado da tela. */
+.quem-espelha, .menina-do-espelho { position: absolute; bottom: 6vh; padding: 0; border: 0; border-radius: 5vh; background: none; transform: translateX(-50%); transition: translate 700ms ease-in-out; }
+.quem-espelha { left: 31%; width: 42.7vh; height: 68vh; }
+.menina-do-espelho { left: 66%; width: 56vh; height: 63vh; cursor: pointer; }
+.menina-do-espelho:focus { outline: 0; }
+.menina-do-espelho[data-convida="true"] { filter: drop-shadow(0 0 2.5vh var(--cor-luz)); }
+.quem-espelha img, .menina-do-espelho img, .menina-do-espelho svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; overflow: visible; }
+.quem-espelha img, .menina-do-espelho img { opacity: 0; transition: opacity 350ms ease-in-out; }
+.quem-espelha img[data-visivel="true"], .menina-do-espelho img[data-visivel="true"] { opacity: 1; }
+.quem-espelha img[data-qual="LEAN_LEFT"] { transform: scaleX(-1); }
+.quem-espelha[data-gesto="LEAN_LEFT"], .menina-do-espelho[data-gesto="LEAN_LEFT"] { translate: -7vh 0; }
+.quem-espelha[data-gesto="LEAN_RIGHT"], .menina-do-espelho[data-gesto="LEAN_RIGHT"] { translate: 7vh 0; }
+@media (orientation: portrait) { .quem-espelha { left: 27%; height: 42vh; width: 26.4vh; } .menina-do-espelho { left: 72%; height: 39vh; width: 34.7vh; } }
+
+/* Ponte do riacho: os pés andam sempre na altura de cima da pontinha. */
+.quem-atravessa { position: absolute; z-index: 3; width: auto; padding: 0; border: 0; background: none; transform: translateX(-50%); transition: left 2400ms ease-in-out, bottom 900ms ease-in-out; }
+.quem-atravessa > img, .quem-atravessa .dancarino, .quem-atravessa > svg { display: block; height: 100%; width: auto; }
+.quem-atravessa .dancarino { position: relative; aspect-ratio: 412 / 470; }
+.quem-atravessa .dancarino img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.quem-atravessa[data-do-outro-lado="true"] > img { transform: scaleX(-1); }
+.quem-atravessa[data-feliz="true"] { animation: atravessa-feliz 700ms ease-in-out 3; }
+.quem-atravessa[data-balanca="true"] > * { transform-origin: bottom; animation: atravessa-balanca 2600ms ease-in-out infinite; }
+.menina-da-ponte { cursor: pointer; }
+.menina-da-ponte:focus { outline: 0; }
+.menina-da-ponte > svg { aspect-ratio: 1.156 / 1.3; overflow: visible; }
+.coelhinha-na-ponte { margin: 0 -10%; }
+.pontinha { position: absolute; left: 49%; bottom: 30%; z-index: 1; width: 68%; height: 0; transform: translateX(-50%); }
+/* A parte de cima do tronco fica a 46% da altura da imagem: é ali que os pés se apoiam. */
+.pontinha > img { position: absolute; left: 0; top: 0; width: 100%; transform: translateY(-46%); transform-origin: 50% 0; }
+.pontinha[data-balanca="true"] > img { animation: pontinha-balanca 2600ms ease-in-out infinite; }
+@keyframes pontinha-balanca { 0%, 100% { rotate: 0deg; } 25% { rotate: 0.9deg; } 75% { rotate: -0.9deg; } }
+@keyframes atravessa-balanca { 0%, 100% { rotate: 0deg; } 25% { rotate: 6deg; } 75% { rotate: -6deg; } }
+@keyframes atravessa-feliz { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2vh; } }
+.ponte > .demonstracao { position: absolute; top: 19vh; width: 30vh; height: 30vh; margin: 0; transform: translateX(-50%); z-index: 4; }
+@media (orientation: portrait) {
+  .quem-atravessa { scale: 0.55; transform-origin: bottom left; }
+  .ponte > .demonstracao { top: 26vh; width: 18vh; height: 18vh; border-width: 4px; }
+}
+
+/* Alcance a flor: a legenda desce, porque as flores do alto ficam onde ela costuma ficar. */
+.piano.caramanchao > .legenda { top: auto; bottom: 3.5vh; z-index: 4; }
+/* Do tamanho do cenário inteiro, para as flores acompanharem o arco em qualquer tela. */
+.no-caramanchao { position: absolute; left: 50%; top: 50%; width: max(100vw, 177.7vh); height: max(100vh, 56.3vw); transform: translate(-50%, -50%); pointer-events: none; }
+.botaozinho { position: absolute; z-index: 1; width: 0; height: 0; }
+.botaozinho > img { position: absolute; left: 0; top: 0; translate: -50% -50%; transition: scale 200ms ease-out, opacity 400ms, transform 900ms cubic-bezier(0.3, 1.5, 0.6, 1); }
+.botaozinho > img:first-child { height: 8.5vh; }
+.botaozinho > img:last-child { height: 13vh; transform: scale(0.2); opacity: 0; }
+.botaozinho[data-aberta="true"] > img:first-child { opacity: 0; }
+.botaozinho[data-aberta="true"] > img:last-child { transform: none; opacity: 1; }
+.botaozinho[data-da-vez="true"]::before { content: ""; position: absolute; left: -9vh; top: -9vh; width: 18vh; height: 18vh; border-radius: 50%; background: radial-gradient(circle, #fff6c8 0 25%, rgba(255, 246, 200, 0) 70%); }
+.botaozinho[data-da-vez="true"] { animation: botaozinho-chama 1800ms ease-in-out infinite; }
+@keyframes botaozinho-chama { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+.abelhinha-da-flor { position: absolute; z-index: 3; height: 8.5vh; translate: -50% -50%; transition: left 1500ms ease-in-out, top 1500ms ease-in-out; animation: abelhinha-voa 1700ms ease-in-out infinite; }
+.abelhinha-da-flor[data-pousou="true"] { animation: none; }
+@keyframes abelhinha-voa { 0%, 100% { transform: translateY(-1.2vh); } 50% { transform: translateY(1.2vh); } }
+.amigo-do-caramanchao { position: absolute; z-index: 2; bottom: 17vh; transform: translateX(-50%); transform-origin: bottom; }
+.amigo-do-caramanchao > img { display: block; height: 100%; width: auto; }
+.amigo-do-caramanchao > img[data-vira="true"] { transform: scaleX(-1); }
+.amigo-do-caramanchao[data-feliz="true"] { animation: atravessa-feliz 700ms ease-in-out 3; }
+.menina-da-flor { position: absolute; z-index: 2; left: 50%; bottom: 18vh; height: 43vh; padding: 0; border: 0; background: none; transform: translateX(-50%); cursor: pointer; }
+.menina-da-flor:focus { outline: 0; }
+.menina-da-flor > img, .menina-da-flor > svg { display: block; height: 100%; width: auto; }
+.menina-da-flor > svg { aspect-ratio: 1.156 / 1.3; overflow: visible; }
+.caramanchao > .demonstracao { position: absolute; z-index: 1; left: 33%; top: 30vh; width: 24vh; height: 24vh; margin: 0; transform: translateX(-50%); }
+@media (orientation: portrait) {
+  /* Em pé, o arco não cabe inteiro: as flores chegam mais para o meio, para todas aparecerem. */
+  .no-caramanchao { width: 150vw; }
+  .botaozinho > img:first-child { height: 5vh; }
+  .botaozinho > img:last-child { height: 7vh; }
+  .abelhinha-da-flor { height: 5vh; }
+  .menina-da-flor { bottom: 21vh; height: 30vh; }
+  .amigo-do-caramanchao { bottom: 18vh; scale: 0.5; transform-origin: bottom left; }
+  .caramanchao > .demonstracao { left: 50%; top: 24vh; width: 17vh; height: 17vh; border-width: 4px; }
+}
+
+/* Passeio do bosque. */
+.abre-passeio { position: absolute; z-index: 3; right: var(--margem-tv); bottom: calc(var(--margem-tv) * 1.6); }
+.raposa-do-passeio { position: absolute; left: var(--margem-tv); bottom: 5vh; height: 34vh; }
+.raposa-do-descanso { height: 44vh; margin: 3vh 0; }
+.passeio .escolha[data-vai="true"] { transform: scale(1.08); outline: 6px solid var(--cor-ferrugem); outline-offset: 4px; }
+.abre-passeio .botao-arte img { height: 17vh; width: auto; }
+.abre-passeio .botao-arte span { background: var(--cor-papel-claro); }
+@media (orientation: portrait) {
+  .abre-passeio { bottom: auto; top: 14vh; }
+  .raposa-do-passeio { height: 22vh; }
+  .passeio .escolha { width: 40vw; }
+  .passeio .escolha .vista { height: 30vh; }
+  .passeio .escolha .vista img { height: 20vh; }
+}
+
+/* Baile do Bosque: só a menina, grande, e as luzes que se acendem com a dança. */
+.menina-do-baile { flex: none; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.menina-do-baile:focus { outline: 0; }
+.menina-do-baile > img, .menina-do-baile > svg { display: block; height: 100%; width: auto; }
+.menina-do-baile > svg { aspect-ratio: 1.156 / 1.3; overflow: visible; }
+.luzes-do-baile { position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; opacity: 0.4; transition: opacity 900ms; }
+.luzes-do-baile > .vaga-lumes + .vaga-lumes { opacity: 0; transform: scaleX(-1); transition: opacity 900ms; }
+.luzes-do-baile .vaga-lumes i { transition: width 900ms, height 900ms; }
+.baile[data-luzes="2"] .luzes-do-baile, .baile[data-luzes="3"] .luzes-do-baile { opacity: 1; }
+.baile[data-luzes="3"] .luzes-do-baile > .vaga-lumes + .vaga-lumes { opacity: 1; }
+.baile[data-luzes="3"] .luzes-do-baile .vaga-lumes i { width: 2.6vh; height: 2.6vh; background: var(--cor-papel-claro); box-shadow: 0 0 2vh 1.2vh var(--cor-luz), 0 0 5vh 2.5vh var(--cor-papel-claro); }
+.lanterna-do-baile { position: absolute; width: 60vh; height: 60vh; border-radius: 50%; background: radial-gradient(circle, transparent 0%, var(--cor-luz) 24%, transparent 68%); opacity: 0.25; transform: translate(-50%, -50%) scale(0.45); transition: opacity 900ms, transform 900ms; pointer-events: none; }
+.baile[data-luzes="2"] .lanterna-do-baile { opacity: 0.6; transform: translate(-50%, -50%) scale(0.75); }
+.baile[data-luzes="3"] .lanterna-do-baile { opacity: 0.75; transform: translate(-50%, -50%) scale(0.95); }

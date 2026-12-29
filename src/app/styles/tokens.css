@@ -1,0 +1,29 @@
+/* Cores e letra tiradas das telas desenhadas pela direção criativa (docs/visual-guidelines/telas).
+   Aprovadas pela direção. A identidade entra só aqui e em assets/. */
+:root {
+  --cor-papel: #fbeacb;
+  --cor-papel-claro: #fdeccd;
+  --cor-texto: #5a3015;
+  --cor-marrom: #814a20;
+  --cor-musgo: #5f7430;
+  --cor-salvia: #a9b8a3;
+  --cor-oliva: #d6a869;
+  --cor-ferrugem: #b97860;
+  --cor-azul: #a7b9bb;
+
+  --cor-corpo: #b97860;
+  --cor-outros: #a7b9bb;
+  --cor-espelho: #efdcb8;
+
+  /* Clareia o cenário para as figuras se destacarem de longe. */
+  --veu-cenario: rgba(245, 241, 231, 0.3);
+
+  /* Vaga-lumes, medida na clareira de noite. */
+  --cor-luz: #ffe9a3;
+
+  --fonte: Fredoka, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --raio: 28px;
+  --borda: 4px solid #c68842;
+  /* Algumas TVs cortam as bordas da imagem. Nada importante fica fora desta margem. */
+  --margem-tv: max(16px, 3.2vh);
+}

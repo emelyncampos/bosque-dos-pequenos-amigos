@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env*
+.DS_Store
+# Copiado de node_modules por scripts/copiar-mediapipe.mjs
+public/mediapipe/
+.wrangler/
+testes/voz/pagina/motor/

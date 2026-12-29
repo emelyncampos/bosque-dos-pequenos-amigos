@@ -1,0 +1,209 @@
+{
+  "_leia": "Cantinho do Sossego. `folhinha` (SOS-N01): a folha sobe e desce sozinha, uma ida e volta por `cicloMs`; `falas` diz em que ida e volta a raposa fala, na subida ou na descida. `sons` (SOS-N02): sem escolha em `sozinhoMs`, os passarinhos começam. Nada aqui pede resposta, conta ou mede. Falas e sons aprovados em 27/12/2026. `noite` (SOS-N03): história para só ouvir. Cada passo dura a fala mais `respiroMs`; `noite` troca o cenário, `deita` põe alguém para dormir e apaga a lanterna dele. Texto aprovado em 27/12/2026. `alongar` (SOS-N04): mesma cadência; `gesto` é a pose da menina e `quem` é o amigo que fala. Texto aprovado em 27/12/2026. `luzes` (SOS-N05): mesma cadência; passo sem `fala` é só para olhar, `acende` acende uma lanterna e `vagalumes` os traz. O céu escurece ao longo dos passos. Lanternas em % da tela. Texto aprovado em 27/12/2026.",
+  "folhinha": {
+    "cicloMs": 11000,
+    "ciclos": 7,
+    "falas": [
+      {
+        "ciclo": 0,
+        "sobe": "sos.folha.sobe",
+        "desce": "sos.folha.desce"
+      },
+      {
+        "ciclo": 1,
+        "sobe": "sos.folha.maos"
+      },
+      {
+        "ciclo": 2,
+        "sobe": "sos.folha.sobe",
+        "desce": "sos.folha.desce"
+      },
+      {
+        "ciclo": 3,
+        "sobe": "sos.folha.olhar"
+      }
+    ]
+  },
+  "sons": {
+    "sozinhoMs": 14000,
+    "outroMs": 60000,
+    "totalMs": 180000,
+    "escolhas": [
+      {
+        "id": "chuva",
+        "nome": "Chuva",
+        "arte": "som.chuva",
+        "enquanto": "tecla.gota"
+      },
+      {
+        "id": "vento",
+        "nome": "Vento",
+        "arte": "som.vento",
+        "enquanto": "tecla.folha"
+      },
+      {
+        "id": "passaros",
+        "nome": "Passarinhos",
+        "arte": "som.passaros",
+        "enquanto": "objeto.ARMS_RAISED"
+      },
+      {
+        "id": "riacho",
+        "nome": "Riacho",
+        "arte": "som.riacho",
+        "enquanto": "cenario.ponte"
+      }
+    ]
+  },
+  "noite": {
+    "respiroMs": 3800,
+    "passos": [
+      {
+        "fala": "sos.noite.ceu"
+      },
+      {
+        "fala": "sos.noite.dia"
+      },
+      {
+        "fala": "sos.noite.chegou",
+        "noite": true
+      },
+      {
+        "fala": "sos.noite.vamos"
+      },
+      {
+        "fala": "sos.noite.ursinho"
+      },
+      {
+        "fala": "sos.noite.para-ursinho",
+        "deita": "ursinho"
+      },
+      {
+        "fala": "sos.noite.coelhinha"
+      },
+      {
+        "fala": "sos.noite.para-coelhinha",
+        "deita": "coelhinha"
+      },
+      {
+        "fala": "sos.noite.ourico"
+      },
+      {
+        "fala": "sos.noite.para-ourico",
+        "deita": "ourico"
+      },
+      {
+        "fala": "sos.noite.lua"
+      },
+      {
+        "fala": "sos.noite.voce",
+        "deita": "raposa"
+      },
+      {
+        "fala": "sos.noite.fim"
+      }
+    ]
+  },
+  "alongar": {
+    "respiroMs": 4800,
+    "passos": [
+      {
+        "fala": "sos.alongar.convite",
+        "quem": "raposa",
+        "gesto": "crianca.parada"
+      },
+      {
+        "fala": "sos.alongar.livre",
+        "quem": "raposa",
+        "gesto": "crianca.parada"
+      },
+      {
+        "fala": "sos.alongar.sobe",
+        "quem": "ursinho",
+        "gesto": "crianca.ARMS_RAISED"
+      },
+      {
+        "fala": "sos.alongar.desce",
+        "quem": "ursinho",
+        "gesto": "crianca.parada"
+      },
+      {
+        "fala": "sos.alongar.um-lado",
+        "quem": "coelhinha",
+        "gesto": "crianca.LEAN_LEFT"
+      },
+      {
+        "fala": "sos.alongar.outro-lado",
+        "quem": "coelhinha",
+        "gesto": "crianca.LEAN_RIGHT"
+      },
+      {
+        "fala": "sos.alongar.abre",
+        "quem": "ourico",
+        "gesto": "crianca.ARMS_OPEN"
+      },
+      {
+        "fala": "sos.alongar.abraco",
+        "quem": "ourico",
+        "gesto": "crianca.abraco"
+      },
+      {
+        "fala": "sos.alongar.maos",
+        "quem": "raposa",
+        "gesto": "crianca.ARMS_EXTENDED"
+      },
+      {
+        "fala": "sos.alongar.fim",
+        "quem": "raposa",
+        "gesto": "crianca.parada"
+      }
+    ]
+  },
+  "luzes": {
+    "respiroMs": 6000,
+    "lanternas": [
+      {
+        "id": "arvore",
+        "x": 20,
+        "y": 13
+      },
+      {
+        "id": "galho",
+        "x": 85,
+        "y": 14
+      },
+      {
+        "id": "grama",
+        "x": 66,
+        "y": 68
+      }
+    ],
+    "passos": [
+      {
+        "fala": "sos.luzes.sol"
+      },
+      {
+        "fala": "sos.luzes.uma",
+        "acende": "arvore"
+      },
+      {
+        "fala": "sos.luzes.outra",
+        "acende": "galho"
+      },
+      {
+        "acende": "grama"
+      },
+      {
+        "fala": "sos.luzes.vagalumes",
+        "vagalumes": true
+      },
+      {},
+      {
+        "fala": "sos.luzes.lindo"
+      },
+      {
+        "fala": "sos.luzes.fim"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "_leia": "Piano do Bosque (MUS-01 livre, MUS-02 siga o amiguinho) e Jardim dos Sons (MUS-06, em que cada nota faz nascer uma flor). Notas em hertz, da esquerda para a direita. Melodias originais, em números de tecla a partir de 0. Textos e melodias provisórios, até a direção criativa revisar.",
+  "notas": { "2": [261.63, 392.0], "3": [261.63, 329.63, 392.0], "4": [261.63, 293.66, 329.63, 392.0] },
+  "simbolos": ["folha", "flor", "gota", "sol"],
+  "frases": {
+    "2": [[0, 1], [1, 0], [0, 0, 1]],
+    "3": [[0, 1], [0, 1, 2], [2, 1, 0]],
+    "4": [[0, 1, 2], [3, 2, 0], [0, 2, 3, 0]]
+  },
+  "tempos": { "notaMs": 900, "respiroMs": 900, "lembrarMs": 10000, "livreConviteMs": 25000, "livreMs": 120000, "visitaNotas": 8 }
+}

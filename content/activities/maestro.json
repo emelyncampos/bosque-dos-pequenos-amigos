@@ -1,0 +1,5 @@
+{
+  "_leia": "Maestro Mirim (MUS-08). Os amigos e as camadas são os da orquestra (`orquestra.json`), na mesma ordem. `suave` é quanto da música se ouve com os braços baixos. Falas provisórias.",
+  "suave": 0.32,
+  "tempos": { "soltaMs": 5000, "suaveMs": 7000, "conviteMs": 20000, "totalMs": 150000, "respiroMs": 600 }
+}

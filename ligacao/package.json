@@ -1,0 +1,15 @@
+{
+  "name": "bosque-ligacao",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 4174 --ip 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "publicar": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261223.1",
+    "typescript": "~6.0.3",
+    "wrangler": "4.177.0"
+  }
+}

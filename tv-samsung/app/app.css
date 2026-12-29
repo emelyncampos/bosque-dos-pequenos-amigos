@@ -1,0 +1,6 @@
+html, body { height: 100%; }
+body { margin: 0; background: #fbeacb; color: #5a3015; font: bold 44px/1.4 sans-serif; }
+main { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; }
+[hidden] { display: none; }
+button { margin-top: 40px; padding: 18px 44px; border: 4px solid #c68842; border-radius: 99px; background: #5f7430; color: #fff8e8; font: inherit; }
+button:focus { outline: 6px solid #b4705a; }

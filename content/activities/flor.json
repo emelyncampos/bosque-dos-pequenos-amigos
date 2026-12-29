@@ -1,0 +1,26 @@
+{
+  "_leia": "Alcance a flor. Em cada passo, um amigo convida, qualquer gesto da lista vale, e os botõezinhos `flores` se abrem. Na parte `livre`, cada gesto abre o próximo. Sem reconhecer, convida uma vez depois de `lembrarMs` e segue depois de mais `esperarMs`. `lugares`: onde fica cada botãozinho, em % da tela, e a cor da flor.",
+  "respiroMs": 700,
+  "lembrarMs": 8000,
+  "esperarMs": 8000,
+  "olharMs": 1100,
+  "abrirMs": 1300,
+  "falas": { "oi": "flor.oi", "ajuda": "poses.assim", "fim": "flor.fim" },
+  "passos": [
+    { "quem": "coelhinha", "fala": "flor.coelhinha", "gestos": ["ARMS_EXTENDED"], "flores": [0], "abriu": "flor.coelhinha.abriu" },
+    { "quem": "ourico", "fala": "flor.ourico", "gestos": ["ARMS_OPEN"], "flores": [1, 2], "abriu": "flor.ourico.abriu" },
+    { "quem": "ursinho", "fala": "flor.ursinho", "gestos": ["ARMS_RAISED"], "flores": [3], "abriu": "flor.ursinho.abriu" }
+  ],
+  "livre": { "quem": "raposa", "fala": "flor.livre", "gestos": ["ARMS_RAISED", "ARMS_OPEN", "ARMS_EXTENDED"], "flores": [4, 5, 6, 7, 8] },
+  "lugares": [
+    { "x": 77, "y": 56, "cor": "rosa" },
+    { "x": 22.8, "y": 33, "cor": "azul" },
+    { "x": 77, "y": 33, "cor": "azul" },
+    { "x": 50, "y": 13, "cor": "amarela" },
+    { "x": 32, "y": 20, "cor": "branca" },
+    { "x": 68, "y": 20, "cor": "rosa" },
+    { "x": 22.8, "y": 56, "cor": "amarela" },
+    { "x": 41, "y": 14.5, "cor": "rosa" },
+    { "x": 59, "y": 14.5, "cor": "branca" }
+  ]
+}

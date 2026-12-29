@@ -1,0 +1,128 @@
+{
+  "_leia": "Final anterior de \"A cesta de maçãs\", trocado pela festa na clareira em 26/12/2026 a pedido da direção. Guardado para voltar quando for preciso.",
+  "titulo": "O piquenique",
+  "falas": {
+    "seguir": "ep1.seguir"
+  },
+  "cenas": [
+    {
+      "cenario": "cenario.clareira",
+      "palco": {
+        "raposa": {
+          "x": 13,
+          "y": 20,
+          "h": 36
+        },
+        "ourico": {
+          "x": 29,
+          "y": 21,
+          "h": 33
+        },
+        "crianca": {
+          "x": 50,
+          "y": 29,
+          "h": 46
+        },
+        "coelhinha": {
+          "x": 71,
+          "y": 21,
+          "h": 40,
+          "virado": true
+        },
+        "ursinho": {
+          "x": 87,
+          "y": 20,
+          "h": 42,
+          "virado": true
+        },
+        "toalha": {
+          "arte": "objeto.toalha",
+          "x": 50,
+          "y": 16,
+          "h": 21
+        },
+        "cesta": {
+          "arte": "objeto.cesta-cheia",
+          "x": 58,
+          "y": 24,
+          "h": 16,
+          "frente": true
+        }
+      },
+      "passos": [
+        {
+          "fala": "ep1.piquenique",
+          "quem": "coelhinha",
+          "humor": "contente"
+        },
+        {
+          "movimento": "BODY_CROUCHED",
+          "falas": {
+            "convite": "ep1.sentar.convite",
+            "celebrar": "ep1.sentar.celebrar"
+          }
+        },
+        {
+          "fala": "ep1.ourico.fim",
+          "quem": "ourico",
+          "humor": "contente"
+        },
+        {
+          "fala": "ep1.final",
+          "quem": "raposa",
+          "humor": "rindo"
+        },
+        {
+          "fala": "ep1.ursinho.festa",
+          "quem": "ursinho",
+          "humor": "contente",
+          "mostra": {
+            "toalha": null,
+            "crianca": {
+              "y": 20
+            },
+            "cesta": {
+              "x": 40,
+              "y": 16
+            }
+          }
+        },
+        {
+          "danca": 24827,
+          "chamadas": [
+            {
+              "em": 0,
+              "fala": "ep1.danca.convite",
+              "quem": "raposa"
+            },
+            {
+              "em": 4200,
+              "fala": "ep1.danca.rebola",
+              "quem": "raposa"
+            },
+            {
+              "em": 8300,
+              "fala": "ep1.danca.bracos",
+              "quem": "raposa"
+            },
+            {
+              "em": 12500,
+              "fala": "ep1.coelhinha.pula",
+              "quem": "coelhinha"
+            },
+            {
+              "em": 16600,
+              "fala": "ep1.danca.pulinhos",
+              "quem": "raposa"
+            }
+          ]
+        },
+        {
+          "fala": "ep1.danca.fim",
+          "quem": "raposa",
+          "humor": "rindo"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "_leia": "Dança dos Amigos (MUS-03), Estátua Musical (MUS-04) e Imite os bichinhos (MOV-N01). `passos` são os gestos: que movimentos da câmera valem, os dois desenhos e o tempo de ir e voltar. Cada roteiro é uma lista de partes: 'fala' só conversa; 'aprender' mostra e espera a criança, com saída sozinha; 'dancar' toca a música por `ms` (sem `ms`, dura a fala); 'estatua' para a música. `sentado` troca o passo e a fala de quem dança sentado; false tira a parte. `bicho` é quem vem para a frente, e `gostou` a fala de quando a câmera viu o gesto. Falas e música aprovadas pela direção em 27/12/2026. Pulinho é sempre convite.",
+  "tempos": { "aprenderMs": 20000, "semCameraMs": 9000, "lembrarMs": 9000, "respiroMs": 700, "vezes": 2 },
+  "passos": {
+    "bracos": { "movimentos": ["ARMS_RAISED"], "quadros": ["crianca.ARMS_RAISED", "crianca.parada"], "cicloMs": 2857 },
+    "balanco": { "movimentos": ["LEAN_LEFT", "LEAN_RIGHT"], "quadros": ["crianca.LEAN_LEFT", "crianca.LEAN_RIGHT"], "cicloMs": 2857 },
+    "marcha": { "movimentos": ["STEP"], "quadros": ["crianca.andar.1", "crianca.andar.2"], "cicloMs": 1429 },
+    "pulinhos": { "movimentos": ["JUMP"], "quadros": ["crianca.pulo", "crianca.impulso"], "cicloMs": 1429 },
+    "asas": { "movimentos": ["ARMS_OPEN"], "quadros": ["crianca.ARMS_OPEN", "crianca.parada"], "cicloMs": 2857 },
+    "bolinha": { "movimentos": ["BODY_CROUCHED"], "quadros": ["crianca.BODY_CROUCHED", "crianca.parada"], "cicloMs": 2857 },
+    "livre": { "movimentos": [], "quadros": ["crianca.danca.1", "crianca.danca.2"], "cicloMs": 1429 },
+    "livre-animado": { "movimentos": [], "quadros": ["crianca.danca.1", "crianca.danca.2"], "cicloMs": 1034 }
+  },
+  "roteiros": {
+    "danca": {
+      "anfitriao": "coelhinha",
+      "musica": "calma",
+      "compassoMs": 1429,
+      "aprender": [
+        { "tipo": "fala", "fala": "danca.ola" },
+        { "tipo": "aprender", "passo": "bracos", "fala": "danca.bracos.aprender" },
+        { "tipo": "aprender", "passo": "balanco", "fala": "danca.balanco.aprender" },
+        { "tipo": "aprender", "passo": "marcha", "fala": "danca.marcha.aprender", "sentado": { "passo": "asas", "fala": "danca.asas.aprender" } },
+        { "tipo": "aprender", "passo": "pulinhos", "fala": "danca.pulinhos.aprender", "sentado": false }
+      ],
+      "dancar": [
+        { "tipo": "fala", "fala": "danca.musica" },
+        { "tipo": "dancar", "passo": "bracos", "fala": "danca.bracos", "ms": 14285 },
+        { "tipo": "dancar", "passo": "balanco", "fala": "danca.balanco", "ms": 14285 },
+        { "tipo": "dancar", "passo": "marcha", "fala": "danca.marcha", "ms": 14285, "sentado": { "passo": "asas", "fala": "danca.asas" } },
+        { "tipo": "dancar", "passo": "pulinhos", "fala": "danca.pulinhos", "ms": 11428, "sentado": { "passo": "bracos", "fala": "danca.bracos" } },
+        { "tipo": "dancar", "passo": "asas", "fala": "danca.asas", "ms": 11428 },
+        { "tipo": "dancar", "passo": "livre", "fala": "danca.livre", "ms": 17142 },
+        { "tipo": "fala", "fala": "danca.fim" }
+      ]
+    },
+    "estatua": {
+      "anfitriao": "ursinho",
+      "musica": "animada",
+      "compassoMs": 1034,
+      "aprender": [],
+      "dancar": [
+        { "tipo": "fala", "fala": "estatua.convite" },
+        { "tipo": "dancar", "passo": "livre-animado", "fala": "estatua.danca", "ms": 14000 },
+        { "tipo": "dancar", "passo": "livre-animado", "fala": "estatua.aviso" },
+        { "tipo": "estatua", "passo": "livre-animado", "ms": 5000 },
+        { "tipo": "dancar", "passo": "livre-animado", "fala": "estatua.voltou", "ms": 12000 },
+        { "tipo": "dancar", "passo": "livre-animado", "fala": "estatua.aviso" },
+        { "tipo": "estatua", "passo": "livre-animado", "ms": 5000 },
+        { "tipo": "dancar", "passo": "livre-animado", "fala": "estatua.mais", "ms": 14000 },
+        { "tipo": "dancar", "passo": "livre-animado", "fala": "estatua.aviso" },
+        { "tipo": "estatua", "passo": "livre-animado", "ms": 6000 },
+        { "tipo": "fala", "fala": "estatua.fim" }
+      ]
+    },
+    "bichinhos": {
+      "anfitriao": "raposa",
+      "musica": "calma",
+      "compassoMs": 1429,
+      "aprender": [
+        { "tipo": "fala", "fala": "bichos.ola" },
+        { "tipo": "aprender", "passo": "asas", "bicho": "passarinho", "fala": "bichos.passarinho", "gostou": "bichos.passarinho.isso" },
+        { "tipo": "aprender", "passo": "pulinhos", "bicho": "coelhinha", "fala": "bichos.coelhinha", "gostou": "bichos.coelhinha.isso", "sentado": {"passo": "bracos", "fala": "bichos.coelhinha.sentada", "gostou": "bichos.isso"} },
+        { "tipo": "aprender", "passo": "bolinha", "bicho": "ourico", "fala": "bichos.ourico", "gostou": "bichos.ourico.isso", "sentado": false },
+        { "tipo": "aprender", "passo": "marcha", "bicho": "ursinho", "fala": "bichos.ursinho", "gostou": "bichos.ursinho.isso", "sentado": {"passo": "balanco", "fala": "bichos.ursinho.sentado", "gostou": "bichos.isso"} },
+        { "tipo": "aprender", "passo": "bracos", "bicho": "raposa", "fala": "bichos.raposa", "gostou": "bichos.raposa.isso" }
+      ],
+      "dancar": [
+        { "tipo": "fala", "fala": "bichos.musica" },
+        { "tipo": "dancar", "passo": "pulinhos", "bicho": "coelhinha", "fala": "bichos.coelhinha.musica", "ms": 11432, "sentado": {"passo": "bracos", "fala": "bichos.coelhinha.musica.sentada"} },
+        { "tipo": "dancar", "passo": "asas", "bicho": "passarinho", "fala": "bichos.passarinho.musica", "ms": 11432 },
+        { "tipo": "dancar", "passo": "marcha", "bicho": "ursinho", "fala": "bichos.ursinho.musica", "ms": 11432, "sentado": {"passo": "balanco", "fala": "bichos.ursinho.musica.sentado"} },
+        { "tipo": "dancar", "passo": "bolinha", "bicho": "ourico", "fala": "bichos.ourico.musica", "ms": 11432, "sentado": false },
+        { "tipo": "dancar", "passo": "bracos", "bicho": "raposa", "fala": "bichos.raposa.musica", "ms": 11432 },
+        { "tipo": "dancar", "passo": "livre", "fala": "bichos.livre", "ms": 17148 },
+        { "tipo": "fala", "fala": "bichos.fim" }
+      ]
+    }
+  }
+}

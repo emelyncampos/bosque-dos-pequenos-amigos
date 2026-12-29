@@ -1,0 +1,304 @@
+{
+  "_leia": "PROVISORIO: sequência aprovada pela direção em 26/12/2026; falas de engenharia, artes aprovadas em 27/12/2026. É o fim de \"A cesta de maçãs\" (campo `termina`) e também uma brincadeira curta no mapa. Posições em % do palco 16:9.",
+  "titulo": "A festa na clareira",
+  "falas": {
+    "seguir": "ep1.seguir"
+  },
+  "cenas": [
+    {
+      "cenario": "cenario.clareira",
+      "palco": {
+        "raposa": {
+          "x": 13,
+          "y": 20,
+          "h": 36
+        },
+        "ourico": {
+          "x": 29,
+          "y": 21,
+          "h": 33
+        },
+        "crianca": {
+          "x": 50,
+          "y": 20,
+          "h": 46
+        },
+        "coelhinha": {
+          "x": 71,
+          "y": 21,
+          "h": 40,
+          "virado": true
+        },
+        "ursinho": {
+          "x": 87,
+          "y": 20,
+          "h": 42,
+          "virado": true
+        }
+      },
+      "passos": [
+        {
+          "fala": "festa.ursinho.ideia",
+          "quem": "ursinho",
+          "humor": "contente"
+        },
+        {
+          "fala": "festa.ajuda",
+          "quem": "raposa",
+          "humor": "rindo"
+        },
+        {
+          "movimento": "JUMP",
+          "falas": {
+            "convite": "festa.bandeiras.convite",
+            "celebrar": "festa.coelhinha.bandeiras"
+          },
+          "celebra": "coelhinha",
+          "vezes": 3,
+          "pula": [
+            "raposa",
+            "ourico",
+            "coelhinha",
+            "ursinho"
+          ],
+          "cada": [
+            {
+              "mostra": {
+                "varal1": {
+                  "arte": "objeto.varal-bandeirinhas",
+                  "x": 50,
+                  "y": 79,
+                  "h": 13,
+                  "entra": "pendura"
+                }
+              }
+            },
+            {
+              "mostra": {
+                "varal2": {
+                  "arte": "objeto.varal-folhas",
+                  "x": 79,
+                  "y": 74,
+                  "h": 13,
+                  "entra": "pendura"
+                }
+              }
+            },
+            {
+              "mostra": {
+                "varal3": {
+                  "arte": "objeto.varal-macas",
+                  "x": 21,
+                  "y": 74,
+                  "h": 13,
+                  "entra": "pendura"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "movimento": "ARMS_OPEN",
+          "falas": {
+            "convite": "festa.toalha.convite",
+            "celebrar": "festa.toalha.celebrar"
+          },
+          "depois": {
+            "crianca": {
+              "y": 29
+            },
+            "toalha": {
+              "arte": "objeto.toalha",
+              "x": 50,
+              "y": 16,
+              "h": 21,
+              "entra": "abre"
+            }
+          }
+        },
+        {
+          "movimento": "BODY_CROUCHED",
+          "falas": {
+            "convite": "festa.flores.convite",
+            "celebrar": "festa.coelhinha.flores"
+          },
+          "celebra": "coelhinha",
+          "vezes": 2,
+          "cada": [
+            {
+              "mostra": {
+                "vaso1": {
+                  "arte": "objeto.vasinho",
+                  "x": 21,
+                  "y": 14,
+                  "h": 14,
+                  "entra": "cima",
+                  "frente": true
+                },
+                "vaso2": {
+                  "arte": "objeto.vasinho",
+                  "x": 5,
+                  "y": 15,
+                  "h": 14,
+                  "entra": "cima",
+                  "frente": true
+                }
+              }
+            },
+            {
+              "mostra": {
+                "vaso3": {
+                  "arte": "objeto.vasinho",
+                  "x": 79,
+                  "y": 22,
+                  "h": 12,
+                  "entra": "cima",
+                  "frente": true
+                },
+                "vaso4": {
+                  "arte": "objeto.vasinho",
+                  "x": 96,
+                  "y": 22,
+                  "h": 12,
+                  "entra": "cima",
+                  "frente": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fala": "festa.ourico.torta",
+          "quem": "ourico",
+          "humor": "contente",
+          "mostra": {
+            "torta": {
+              "arte": "objeto.torta",
+              "x": 36,
+              "y": 38,
+              "h": 10,
+              "entra": "cima",
+              "frente": true
+            }
+          }
+        },
+        {
+          "movimento": "ARMS_EXTENDED",
+          "falas": {
+            "convite": "festa.torta.convite",
+            "celebrar": "festa.ourico.cheirinho",
+            "repetir": "festa.torta.repetir",
+            "facilitar": "festa.torta.facilitar"
+          },
+          "celebra": "ourico",
+          "mostra": {
+            "torta": {
+              "x": 50,
+              "y": 46
+            }
+          },
+          "depois": {
+            "torta": {
+              "x": 50,
+              "y": 21,
+              "h": 12
+            }
+          }
+        },
+        {
+          "movimento": "ARMS_RAISED",
+          "falas": {
+            "convite": "festa.lanternas.convite",
+            "celebrar": "festa.lanternas.celebrar"
+          },
+          "mostra": {
+            "lanterna1": {
+              "arte": "objeto.lanterna-apagada",
+              "x": 35,
+              "y": 66,
+              "h": 15,
+              "entra": "pendura"
+            },
+            "lanterna2": {
+              "arte": "objeto.lanterna-apagada",
+              "x": 65,
+              "y": 66,
+              "h": 15,
+              "entra": "pendura"
+            },
+            "lanterna3": {
+              "arte": "objeto.lanterna-apagada",
+              "x": 7,
+              "y": 64,
+              "h": 15,
+              "entra": "pendura"
+            },
+            "lanterna4": {
+              "arte": "objeto.lanterna-apagada",
+              "x": 93,
+              "y": 64,
+              "h": 15,
+              "entra": "pendura"
+            }
+          },
+          "depois": {
+            "lanterna1": {
+              "arte": "objeto.lanterna-acesa"
+            },
+            "lanterna2": {
+              "arte": "objeto.lanterna-acesa"
+            },
+            "lanterna3": {
+              "arte": "objeto.lanterna-acesa"
+            },
+            "lanterna4": {
+              "arte": "objeto.lanterna-acesa"
+            }
+          },
+          "luz": "cenario.clareira-tarde"
+        },
+        {
+          "fala": "festa.ursinho.noite",
+          "quem": "ursinho",
+          "humor": "contente",
+          "luz": "cenario.clareira-noite"
+        },
+        {
+          "danca": 24827,
+          "chamadas": [
+            {
+              "em": 0,
+              "fala": "ep1.danca.convite",
+              "quem": "raposa"
+            },
+            {
+              "em": 4200,
+              "fala": "ep1.danca.rebola",
+              "quem": "raposa"
+            },
+            {
+              "em": 8300,
+              "fala": "ep1.danca.bracos",
+              "quem": "raposa"
+            },
+            {
+              "em": 12500,
+              "fala": "ep1.coelhinha.pula",
+              "quem": "coelhinha"
+            },
+            {
+              "em": 16600,
+              "fala": "ep1.danca.pulinhos",
+              "quem": "raposa"
+            }
+          ]
+        },
+        {
+          "fala": "festa.fim",
+          "quem": "raposa",
+          "humor": "rindo"
+        }
+      ]
+    }
+  ]
+}

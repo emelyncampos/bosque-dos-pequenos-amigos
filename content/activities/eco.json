@@ -1,0 +1,11 @@
+{
+  "_leia": "Eco Musical (MUS-05). Em cada rodada o porco-espinho toca `batidas` (em ms, a partir da primeira) e a criança responde. `nota` em hertz, a mesma para os dois. Uma ou duas batidas, por enquanto. `janelaMs` é o silêncio que encerra a resposta; `lembrarMs` e `lembretes`, quanto se espera quem não respondeu antes de seguir sem comentário. `adiantadaMs`: depois da última batida do amigo, a partir de quando uma resposta já vale, mesmo antes do convite. `juntasMs`: o pé e a mão do mesmo gesto são uma batida só.",
+  "rodadas": [
+    { "batidas": [0], "nota": 261.63 },
+    { "batidas": [0, 900], "nota": 329.63 },
+    { "batidas": [0, 450], "nota": 392.0 },
+    { "batidas": [0], "nota": 329.63 },
+    { "batidas": [0, 900], "nota": 261.63 }
+  ],
+  "tempos": { "folgaMs": 800, "janelaMs": 1800, "respostaMs": 10000, "lembrarMs": 9000, "lembretes": 2, "adiantadaMs": 300, "juntasMs": 280, "respiroMs": 600 }
+}

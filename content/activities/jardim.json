@@ -1,0 +1,121 @@
+{
+  "_leia": "Jardim das Descobertas. `plantar` (JAR-N04): três gestos por flor, na ordem de `gestos`. A coelhinha espera sem limite e lembra a cada `lembrarMs`; quem passa adiante sem o gesto é o OK. Depois da primeira flor, sem resposta em `sossegarMs` a brincadeira se despede. `fazendoMs` é quanto dura o que acontece no canteiro. `flores` está na ordem em que nascem, sem sorteio; `x` é o lugar no canteiro, em % da tela. Texto aprovado em 27/12/2026. `contar` (JAR-N03): cada pulo é uma flor e um número; `opcional` marca a rodada que se despede se ninguém pular; `meio` e `passo` põem as flores no canteiro, em % da tela. `tamanho` (JAR-N06): primeiro os dois `amigos`, depois os `pares`, em que as duas escolhas valem. `cores` (JAR-N01): `flores` da esquerda para a direita; a chamada nunca fica onde a criança acabou de chegar, para ela sempre andar. `formas` (JAR-N02): o mesmo passeio, depois de abrir as folhas (`escondidas`, uma fala por lugar). `casas` (JAR-N05): o mesmo passeio levando um bichinho, que entra quando a criança abaixa (`entrar`).",
+  "plantar": {
+    "respiroMs": 900,
+    "lembrarMs": 11000,
+    "sossegarMs": 26000,
+    "gestos": [
+      { "id": "semente", "movimento": "BODY_CROUCHED", "nome": "Plantar a sementinha", "convite": "jar.plantar.semente", "depois": "jar.plantar.caminha", "fazendoMs": 1600 },
+      { "id": "agua", "movimento": "ARMS_EXTENDED", "nome": "Regar", "convite": "jar.plantar.regar", "depois": "jar.plantar.broto", "fazendoMs": 2600 },
+      { "id": "sol", "movimento": "ARMS_RAISED", "nome": "Chamar o sol", "convite": "jar.plantar.sol", "depois": null, "fazendoMs": 2000 }
+    ],
+    "flores": [
+      { "arte": "flor.branca", "fala": "jar.plantar.margarida", "x": 34 },
+      { "arte": "flor.rosa", "fala": "jar.plantar.rosa", "x": 44.5 },
+      { "arte": "flor.azul", "fala": "jar.plantar.azul", "x": 55 },
+      { "arte": "flor.amarela", "fala": "jar.plantar.girassol", "x": 65.5 }
+    ]
+  },
+  "contar": {
+    "respiroMs": 700,
+    "entreFloresMs": 450,
+    "lembrarMs": 11000,
+    "sossegarMs": 26000,
+    "numeros": ["jar.contar.um", "jar.contar.dois", "jar.contar.tres", "jar.contar.quatro", "jar.contar.cinco"],
+    "notas": [392, 440, 494, 587, 659],
+    "rodadas": [
+      { "ate": 2, "convite": "jar.contar.ate-dois", "fim": "jar.contar.deu-dois" },
+      { "ate": 3, "convite": "jar.contar.ate-tres", "fim": "jar.contar.deu-tres" },
+      { "ate": 5, "convite": "jar.contar.ate-cinco", "fim": "jar.contar.deu-cinco", "opcional": true }
+    ],
+    "flores": ["flor.branca", "flor.rosa", "flor.azul", "flor.amarela", "flor.rosa"],
+    "meio": 50,
+    "passo": 10
+  },
+  "tamanho": {
+    "respiroMs": 700,
+    "dancaMs": 1500,
+    "lembrarMs": 11000,
+    "notas": { "grande": 196, "pequena": 784 },
+    "convite": "jar.tamanho.escolha",
+    "respostas": { "grande": "jar.tamanho.grande", "pequena": "jar.tamanho.pequena" },
+    "amigos": [
+      { "tamanho": "grande", "nome": "Crescer com o ursinho", "convite": "jar.tamanho.cresce", "resposta": "jar.tamanho.no-alto" },
+      { "tamanho": "pequena", "nome": "Encolher com o porco-espinho", "convite": "jar.tamanho.encolhe", "resposta": "jar.tamanho.embaixo" }
+    ],
+    "pares": [
+      { "nome": "Flor", "arte": "flor.amarela", "fala": "jar.tamanho.flor" },
+      { "nome": "Maçã", "arte": "objeto.ARMS_EXTENDED", "fala": "jar.tamanho.maca" },
+      { "nome": "Folha", "arte": "objeto.folhinha", "fala": "jar.tamanho.folha" }
+    ]
+  },
+  "cores": {
+    "respiroMs": 700,
+    "dancaMs": 1500,
+    "pararMs": 800,
+    "lembrarMs": 11000,
+    "lugares": [27, 51, 75],
+    "falas": { "oi": "jar.cores.oi", "junto": "jar.cores.junto", "fim": "jar.cores.fim" },
+    "aoLado": 12,
+    "notas": [392, 494, 587],
+    "cores": {
+      "azul": { "nome": "Flor azul", "arte": "flor.azul", "achou": "jar.cores.achou-azul", "oi": "jar.cores.oi-azul" },
+      "amarela": { "nome": "Flor amarela", "arte": "flor.amarela", "achou": "jar.cores.achou-amarela", "oi": "jar.cores.oi-amarela" },
+      "rosa": { "nome": "Flor cor-de-rosa", "arte": "flor.rosa", "achou": "jar.cores.achou-rosa", "oi": "jar.cores.oi-rosa" },
+      "branca": { "nome": "Flor branca", "arte": "flor.branca", "achou": "jar.cores.achou-branca", "oi": "jar.cores.oi-branca" }
+    },
+    "chamadas": [
+      { "cor": "azul", "fala": "jar.cores.cade-azul", "flores": ["amarela", "branca", "azul"] },
+      { "cor": "amarela", "fala": "jar.cores.cade-amarela", "flores": ["amarela", "azul", "rosa"] },
+      { "cor": "rosa", "fala": "jar.cores.cade-rosa", "flores": ["branca", "rosa", "azul"] },
+      { "cor": "branca", "fala": "jar.cores.cade-branca", "flores": ["rosa", "amarela", "branca"] }
+    ]
+  },
+  "formas": {
+    "respiroMs": 500,
+    "dancaMs": 1500,
+    "pararMs": 800,
+    "lembrarMs": 11000,
+    "lugares": [30, 51, 72],
+    "falas": { "oi": "jar.formas.oi", "junto": "jar.formas.brilha", "fim": "jar.formas.fim" },
+    "aoLado": 0,
+    "notas": [392, 494, 587],
+    "escondidas": { "convite": "jar.formas.abre", "ajuda": "jar.formas.juntos", "surpresas": ["jar.formas.biscoito", "jar.formas.almofada", "jar.formas.bandeirinha"] },
+    "cores": {
+      "circulo": { "nome": "Círculo", "arte": "objeto.biscoito", "achou": "jar.formas.achou-circulo", "oi": "jar.formas.oi-circulo" },
+      "quadrado": { "nome": "Quadrado", "arte": "objeto.almofada", "achou": "jar.formas.achou-quadrado", "oi": "jar.formas.oi-quadrado" },
+      "triangulo": { "nome": "Triângulo", "arte": "objeto.bandeirinha", "achou": "jar.formas.achou-triangulo", "oi": "jar.formas.oi-triangulo" }
+    },
+    "chamadas": [
+      { "cor": "circulo", "fala": "jar.formas.cade-circulo", "flores": ["circulo", "quadrado", "triangulo"] },
+      { "cor": "triangulo", "fala": "jar.formas.cade-triangulo", "flores": ["circulo", "quadrado", "triangulo"] },
+      { "cor": "quadrado", "fala": "jar.formas.cade-quadrado", "flores": ["circulo", "quadrado", "triangulo"] }
+    ]
+  },
+  "casas": {
+    "respiroMs": 500,
+    "dancaMs": 1800,
+    "pararMs": 800,
+    "lembrarMs": 11000,
+    "lugares": [28, 50, 72],
+    "falas": { "oi": "jar.casas.oi", "junto": "jar.casas.brilha", "fim": "jar.casas.fim" },
+    "aoLado": 0,
+    "notas": [392, 494, 587],
+    "entrar": { "convite": "jar.casas.abaixa", "ajuda": "jar.casas.juntos" },
+    "cores": {
+      "laguinho": { "nome": "Laguinho", "arte": "objeto.laguinho", "achou": "jar.casas.peixinho-entrou", "oi": "jar.casas.aqui-laguinho" },
+      "ninho": { "nome": "Ninho", "arte": "objeto.ninho", "achou": "jar.casas.passarinho-entrou", "oi": "jar.casas.aqui-ninho" },
+      "colmeia": { "nome": "Colmeia", "arte": "objeto.colmeia", "achou": "jar.casas.abelhinha-entrou", "oi": "jar.casas.aqui-colmeia" }
+    },
+    "bichinhos": [
+      { "arte": "objeto.peixinho", "x": 0, "y": 52, "h": 9 },
+      { "arte": "objeto.abelhinha", "x": 0, "y": 47, "h": 9 },
+      { "arte": "objeto.passarinho", "x": 0, "y": 57, "h": 14 }
+    ],
+    "chamadas": [
+      { "cor": "laguinho", "fala": "jar.casas.peixinho", "flores": ["laguinho", "ninho", "colmeia"] },
+      { "cor": "colmeia", "fala": "jar.casas.abelhinha", "flores": ["laguinho", "ninho", "colmeia"] },
+      { "cor": "ninho", "fala": "jar.casas.passarinho", "flores": ["laguinho", "ninho", "colmeia"] }
+    ]
+  }
+}

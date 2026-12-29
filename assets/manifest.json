@@ -1,0 +1,765 @@
+{
+  "_leia": "Cada item visual do jogo tem um id. Para trocar um provisório pela arte aprovada: coloque o arquivo em assets/, preencha src com o caminho a partir de assets/ e mude status para aprovado. O código não muda.",
+  "_status": "placeholder: desenho de engenharia. em-avaliacao: arte da direção criativa, ainda sem o \"aprovado\" da direção. aprovado: definitivo.",
+  "assets": {
+    "interface.fundo-abertura": {
+      "status": "aprovado",
+      "src": "backgrounds/vila.webp",
+      "descricao": "Fundo da tela de abertura: a vila. Entregue em 1672x941; o ideal para TV é 1920x1080 ou maior"
+    },
+    "interface.logo": {
+      "status": "aprovado",
+      "src": "ui/logo.webp",
+      "descricao": "Logo com o nome do jogo, sobre fundo claro"
+    },
+    "cenario.casinha": {
+      "status": "aprovado",
+      "src": "backgrounds/casinha.webp",
+      "descricao": "Casinha da porta vermelha com gramado livre (v2). Entregue em 1672x941; o ideal para TV é 1920x1080 ou maior"
+    },
+    "cenario.casinha-dentro": {
+      "status": "aprovado",
+      "src": "backgrounds/casinha-dentro.webp",
+      "descricao": "Interior da casinha, nas telas de preparar a câmera (v2, arquivo próprio)"
+    },
+    "cenario.clareira": {
+      "status": "aprovado",
+      "src": "backgrounds/clareira.webp",
+      "descricao": "Clareira com árvores de galhos longos. Entregue em 1672x941; o ideal para TV é 1920x1080 ou maior"
+    },
+    "cenario.caminho": {
+      "status": "aprovado",
+      "src": "backgrounds/caminho.webp",
+      "descricao": "Caminho de terra com as casas ao fundo. Entregue em 1672x941; o ideal para TV é 1920x1080 ou maior"
+    },
+    "cenario.ponte": {
+      "status": "aprovado",
+      "src": "backgrounds/ponte.webp",
+      "descricao": "Ponte de pedra e gramado. Entregue em 1672x941; o ideal para TV é 1920x1080 ou maior"
+    },
+    "cenario.riacho": {
+      "status": "aprovado",
+      "src": "backgrounds/riacho.webp",
+      "descricao": "Riacho de frente, com uma margem de cada lado, para a Ponte do riacho"
+    },
+    "cenario.caramanchao": {
+      "status": "aprovado",
+      "src": "backgrounds/caramanchao.webp",
+      "descricao": "Caramanchão de madeira com folhas, sem flores, para Alcance a flor"
+    },
+    "personagem.raposa.frente": {
+      "status": "aprovado",
+      "src": "characters/raposa/frente.webp",
+      "descricao": "Raposa de corpo inteiro, de frente. Recorte da folha v1"
+    },
+    "personagem.ourico.frente": {
+      "status": "aprovado",
+      "src": "characters/ourico/frente.webp",
+      "descricao": "Porco-espinho de corpo inteiro, de frente. Recorte da folha v1"
+    },
+    "personagem.coelhinha.frente": {
+      "status": "aprovado",
+      "src": "characters/coelhinha/frente.webp",
+      "descricao": "Coelhinha de corpo inteiro, de frente. Recorte da folha v1"
+    },
+    "personagem.ursinho.frente": {
+      "status": "aprovado",
+      "src": "characters/ursinho/frente.webp",
+      "descricao": "Ursinho de corpo inteiro, de frente. Recorte da folha v1"
+    },
+    "personagem.raposa.falando": {
+      "status": "aprovado",
+      "src": "characters/raposa/falando.webp",
+      "descricao": "Rosto da raposa: convidando ou explicando (agora sem uso: a raposa aparece de corpo inteiro). Recorte da folha v1"
+    },
+    "personagem.raposa.calma": {
+      "status": "aprovado",
+      "src": "characters/raposa/calma.webp",
+      "descricao": "Rosto da raposa: esperando com paciência (agora sem uso: a raposa aparece de corpo inteiro). Recorte da folha v1"
+    },
+    "personagem.raposa.feliz": {
+      "status": "aprovado",
+      "src": "characters/raposa/feliz.webp",
+      "descricao": "Rosto da raposa: contente, aprovando (agora sem uso: a raposa aparece de corpo inteiro). Recorte da folha v1"
+    },
+    "personagem.raposa.rindo": {
+      "status": "aprovado",
+      "src": "characters/raposa/rindo.webp",
+      "descricao": "Rosto da raposa: celebrando (agora sem uso: a raposa aparece de corpo inteiro). Recorte da folha v1"
+    },
+    "personagem.raposa.surpresa": {
+      "status": "aprovado",
+      "src": "characters/raposa/surpresa.webp",
+      "descricao": "Rosto da raposa: procurando a criança (agora sem uso: a raposa aparece de corpo inteiro). Recorte da folha v1"
+    },
+    "personagem.ourico.tres-quartos": {
+      "status": "aprovado",
+      "src": "characters/ourico/tres-quartos.webp",
+      "descricao": "Porco-espinho de três quartos, parado"
+    },
+    "personagem.ourico.oferecendo": {
+      "status": "aprovado",
+      "src": "characters/ourico/oferecendo.webp",
+      "descricao": "Porco-espinho com os braços estendidos, contente"
+    },
+    "personagem.coelhinha.tres-quartos": {
+      "status": "aprovado",
+      "src": "characters/coelhinha/tres-quartos.webp",
+      "descricao": "Coelhinha de três quartos, parado"
+    },
+    "personagem.coelhinha.oferecendo": {
+      "status": "aprovado",
+      "src": "characters/coelhinha/oferecendo.webp",
+      "descricao": "Coelhinha com os braços estendidos, contente"
+    },
+    "personagem.ursinho.tres-quartos": {
+      "status": "aprovado",
+      "src": "characters/ursinho/tres-quartos.webp",
+      "descricao": "Ursinho de três quartos, parado"
+    },
+    "personagem.ursinho.oferecendo": {
+      "status": "aprovado",
+      "src": "characters/ursinho/oferecendo.webp",
+      "descricao": "Ursinho com os braços estendidos, contente"
+    },
+    "raposa.corpo.falando": {
+      "status": "aprovado",
+      "src": "characters/raposa/corpo-falando.webp",
+      "descricao": "Raposa de corpo inteiro, convidando ou explicando"
+    },
+    "raposa.corpo.calma": {
+      "status": "aprovado",
+      "src": "characters/raposa/corpo-calma.webp",
+      "descricao": "Raposa de corpo inteiro, esperando com paciência"
+    },
+    "raposa.corpo.feliz": {
+      "status": "aprovado",
+      "src": "characters/raposa/corpo-feliz.webp",
+      "descricao": "Raposa de corpo inteiro, contente, aprovando"
+    },
+    "raposa.corpo.rindo": {
+      "status": "aprovado",
+      "src": "characters/raposa/corpo-rindo.webp",
+      "descricao": "Raposa de corpo inteiro, celebrando"
+    },
+    "raposa.corpo.surpresa": {
+      "status": "aprovado",
+      "src": "characters/raposa/corpo-surpresa.webp",
+      "descricao": "Raposa de corpo inteiro, procurando a criança"
+    },
+    "raposa.corpo.atenta": {
+      "status": "aprovado",
+      "src": "characters/raposa/corpo-atenta.webp",
+      "descricao": "Raposa de corpo inteiro, olhando com atenção. Ainda sem uso"
+    },
+    "raposa.descansando": {
+      "status": "aprovado",
+      "src": "characters/raposa/descansando.webp",
+      "descricao": "Raposa deitada, na pausa"
+    },
+    "raposa.andar.1": {
+      "status": "aprovado",
+      "src": "characters/raposa/andar-1.webp",
+      "descricao": "Raposa andando, quadro 1 de 6"
+    },
+    "raposa.andar.2": {
+      "status": "aprovado",
+      "src": "characters/raposa/andar-2.webp",
+      "descricao": "Raposa andando, quadro 2 de 6"
+    },
+    "raposa.andar.3": {
+      "status": "aprovado",
+      "src": "characters/raposa/andar-3.webp",
+      "descricao": "Raposa andando, quadro 3 de 6"
+    },
+    "raposa.andar.4": {
+      "status": "aprovado",
+      "src": "characters/raposa/andar-4.webp",
+      "descricao": "Raposa andando, quadro 4 de 6"
+    },
+    "raposa.andar.5": {
+      "status": "aprovado",
+      "src": "characters/raposa/andar-5.webp",
+      "descricao": "Raposa andando, quadro 5 de 6"
+    },
+    "raposa.andar.6": {
+      "status": "aprovado",
+      "src": "characters/raposa/andar-6.webp",
+      "descricao": "Raposa andando, quadro 6 de 6"
+    },
+    "crianca.parada": {
+      "status": "aprovado",
+      "src": "characters/crianca/parada.webp",
+      "descricao": "Criança em pé, parada"
+    },
+    "crianca.ARMS_RAISED": {
+      "status": "aprovado",
+      "src": "characters/crianca/ARMS_RAISED.webp",
+      "descricao": "Criança com os braços para cima"
+    },
+    "crianca.BODY_CROUCHED": {
+      "status": "aprovado",
+      "src": "characters/crianca/BODY_CROUCHED.webp",
+      "descricao": "Criança agachada"
+    },
+    "crianca.LEAN_LEFT": {
+      "status": "aprovado",
+      "src": "characters/crianca/LEAN_LEFT.webp",
+      "descricao": "Criança inclinada para a esquerda da tela"
+    },
+    "crianca.LEAN_RIGHT": {
+      "status": "aprovado",
+      "src": "characters/crianca/LEAN_RIGHT.webp",
+      "descricao": "Criança inclinada para a direita da tela"
+    },
+    "crianca.ARMS_EXTENDED": {
+      "status": "aprovado",
+      "src": "characters/crianca/ARMS_EXTENDED.webp",
+      "descricao": "Criança com os braços para a frente, mãos abertas"
+    },
+    "crianca.ARMS_OPEN": {
+      "status": "aprovado",
+      "src": "characters/crianca/ARMS_OPEN.webp",
+      "descricao": "Criança com os braços abertos"
+    },
+    "botao.comecar": {
+      "status": "aprovado",
+      "src": "ui/comecar.webp",
+      "descricao": "Botão: Começar. Recortado do desenho da tela"
+    },
+    "botao.som": {
+      "status": "aprovado",
+      "src": "ui/som.webp",
+      "descricao": "Botão: Som ligado. Recortado do desenho da tela"
+    },
+    "botao.pausar": {
+      "status": "aprovado",
+      "src": "ui/pausar.webp",
+      "descricao": "Botão: Pausar. Recortado do desenho da tela"
+    },
+    "botao.continuar": {
+      "status": "aprovado",
+      "src": "ui/continuar.webp",
+      "descricao": "Botão: Continuar. Recortado do desenho da tela"
+    },
+    "botao.sair": {
+      "status": "aprovado",
+      "src": "ui/sair.webp",
+      "descricao": "Botão: Sair. Recortado do desenho da tela"
+    },
+    "botao.de-novo": {
+      "status": "aprovado",
+      "src": "ui/de-novo.webp",
+      "descricao": "Botão: Brincar de novo. Recortado do desenho da tela"
+    },
+    "botao.casa": {
+      "status": "aprovado",
+      "src": "ui/casa.webp",
+      "descricao": "Botão: Voltar ao início. Recortado do desenho da tela"
+    },
+    "objeto.ARMS_RAISED": {
+      "status": "aprovado",
+      "src": "objects/passarinho.webp",
+      "descricao": "Passarinho que desce até as mãos levantadas"
+    },
+    "objeto.BODY_CROUCHED": {
+      "status": "aprovado",
+      "src": "objects/galho.webp",
+      "descricao": "Galho que passa por cima da criança abaixada"
+    },
+    "objeto.LEAN_LEFT": {
+      "status": "aprovado",
+      "src": "objects/margaridas.webp",
+      "descricao": "Margaridas: destino à esquerda"
+    },
+    "objeto.LEAN_RIGHT": {
+      "status": "aprovado",
+      "src": "objects/cesta-cheia.webp",
+      "descricao": "Cesta de maçãs: destino à direita"
+    },
+    "objeto.ARMS_EXTENDED": {
+      "status": "aprovado",
+      "src": "objects/maca.webp",
+      "descricao": "Maçã para pegar com as mãos"
+    },
+    "objeto.ARMS_OPEN": {
+      "status": "aprovado",
+      "src": "objects/tronco.webp",
+      "descricao": "Tronco deitado para se equilibrar, visto de lado"
+    },
+    "objeto.cesta-cheia": {
+      "status": "aprovado",
+      "src": "objects/cesta-cheia.webp",
+      "descricao": "Cesta com maçãs, na despedida"
+    },
+    "objeto.cesta-vazia": {
+      "status": "aprovado",
+      "src": "objects/cesta-vazia.webp",
+      "descricao": "Cesta vazia. Guardada para o episódio 1"
+    },
+    "objeto.toalha": {
+      "status": "aprovado",
+      "src": "objects/toalha.webp",
+      "descricao": "Toalha estendida. Guardada para o episódio 1"
+    },
+    "flor.rosa": {
+      "status": "aprovado",
+      "src": "objects/flor-rosa.webp",
+      "descricao": "Flor rosa do Jardim dos Sons, planta inteira"
+    },
+    "flor.amarela": {
+      "status": "aprovado",
+      "src": "objects/flor-amarela.webp",
+      "descricao": "Flor amarela do Jardim dos Sons, planta inteira"
+    },
+    "flor.azul": {
+      "status": "aprovado",
+      "src": "objects/flor-azul.webp",
+      "descricao": "Flor azul do Jardim dos Sons, planta inteira"
+    },
+    "flor.branca": {
+      "status": "aprovado",
+      "src": "objects/flor-branca.webp",
+      "descricao": "Flor branca do Jardim dos Sons, planta inteira"
+    },
+    "tecla.xilofone": {
+      "status": "aprovado",
+      "src": "objects/tecla-xilofone.webp",
+      "descricao": "Pedra com o xilofone pintado, para a Orquestra do Bosque"
+    },
+    "tecla.tambor": {
+      "status": "aprovado",
+      "src": "objects/tecla-tambor.webp",
+      "descricao": "Pedra com o tambor pintado, para a Orquestra do Bosque"
+    },
+    "tecla.flauta": {
+      "status": "aprovado",
+      "src": "objects/tecla-flauta.webp",
+      "descricao": "Pedra com a flauta de bambu pintado, para a Orquestra do Bosque"
+    },
+    "tecla.violao": {
+      "status": "aprovado",
+      "src": "objects/tecla-violao.webp",
+      "descricao": "Pedra com o violão pintado, para a Orquestra do Bosque"
+    },
+    "tecla.folha": {
+      "status": "aprovado",
+      "src": "objects/tecla-folha.webp",
+      "descricao": "Pedra do Piano do Bosque, símbolo folha"
+    },
+    "tecla.flor": {
+      "status": "aprovado",
+      "src": "objects/tecla-flor.webp",
+      "descricao": "Pedra do Piano do Bosque, símbolo flor"
+    },
+    "tecla.gota": {
+      "status": "aprovado",
+      "src": "objects/tecla-gota.webp",
+      "descricao": "Pedra do Piano do Bosque, símbolo gota"
+    },
+    "tecla.sol": {
+      "status": "aprovado",
+      "src": "objects/tecla-sol.webp",
+      "descricao": "Pedra do Piano do Bosque, símbolo sol"
+    },
+    "cenario.clareira-tarde": {
+      "status": "aprovado",
+      "src": "backgrounds/clareira-tarde.webp",
+      "descricao": "Clareira no fim de tarde. Entregue em 1672x941"
+    },
+    "cenario.clareira-noite": {
+      "status": "aprovado",
+      "src": "backgrounds/clareira-noite.webp",
+      "descricao": "Clareira em noite de festa. Entregue em 1672x941"
+    },
+    "objeto.varal-bandeirinhas": {
+      "status": "aprovado",
+      "src": "objects/varal-bandeirinhas.webp",
+      "descricao": "Varal de bandeirinhas de tecido, com as duas pontas"
+    },
+    "objeto.varal-folhas": {
+      "status": "aprovado",
+      "src": "objects/varal-folhas.webp",
+      "descricao": "Varal de folhas e flores"
+    },
+    "objeto.varal-macas": {
+      "status": "aprovado",
+      "src": "objects/varal-macas.webp",
+      "descricao": "Varal de maçãzinhas e laços"
+    },
+    "objeto.lanterna-apagada": {
+      "status": "aprovado",
+      "src": "objects/lanterna-apagada.webp",
+      "descricao": "Lanterna de papel apagada"
+    },
+    "objeto.lanterna-acesa": {
+      "status": "aprovado",
+      "src": "objects/lanterna-acesa.webp",
+      "descricao": "A mesma lanterna, acesa"
+    },
+    "objeto.vasinho": {
+      "status": "aprovado",
+      "src": "objects/vasinho.webp",
+      "descricao": "Vasinho de barro com flores do campo"
+    },
+    "objeto.torta": {
+      "status": "aprovado",
+      "src": "objects/torta.webp",
+      "descricao": "Torta de maçã em prato de madeira"
+    },
+    "objeto.laco": {
+      "status": "aprovado",
+      "src": "objects/laco.webp",
+      "descricao": "Laço de tecido. Guardado, ainda sem uso"
+    },
+    "crianca.impulso": {
+      "status": "aprovado",
+      "src": "characters/crianca/impulso.webp",
+      "descricao": "Criança tomando impulso para pular"
+    },
+    "crianca.pulo": {
+      "status": "aprovado",
+      "src": "characters/crianca/pulo.webp",
+      "descricao": "Criança pulando"
+    },
+    "crianca.andar.1": {
+      "status": "aprovado",
+      "src": "characters/crianca/andar-1.webp",
+      "descricao": "Criança andando, quadro 1 de 2"
+    },
+    "crianca.andar.2": {
+      "status": "aprovado",
+      "src": "characters/crianca/andar-2.webp",
+      "descricao": "Criança andando, quadro 2 de 2"
+    },
+    "crianca.danca.1": {
+      "status": "aprovado",
+      "src": "characters/crianca/danca-1.webp",
+      "descricao": "Criança dançando, quadro 1 de 2"
+    },
+    "crianca.danca.2": {
+      "status": "aprovado",
+      "src": "characters/crianca/danca-2.webp",
+      "descricao": "Criança dançando, quadro 2 de 2"
+    },
+    "personagem.raposa.danca.1": {
+      "status": "aprovado",
+      "src": "characters/raposa/danca-1.webp",
+      "descricao": "Raposa dançando, quadro 1 de 2"
+    },
+    "personagem.ourico.danca.1": {
+      "status": "aprovado",
+      "src": "characters/ourico/danca-1.webp",
+      "descricao": "Porco-espinho dançando, quadro 1 de 2"
+    },
+    "personagem.coelhinha.danca.1": {
+      "status": "aprovado",
+      "src": "characters/coelhinha/danca-1.webp",
+      "descricao": "Coelhinha dançando, quadro 1 de 2"
+    },
+    "personagem.ursinho.danca.1": {
+      "status": "aprovado",
+      "src": "characters/ursinho/danca-1.webp",
+      "descricao": "Ursinho dançando, quadro 1 de 2"
+    },
+    "personagem.raposa.danca.2": {
+      "status": "aprovado",
+      "src": "characters/raposa/danca-2.webp",
+      "descricao": "Raposa dançando, quadro 2 de 2"
+    },
+    "personagem.ourico.danca.2": {
+      "status": "aprovado",
+      "src": "characters/ourico/danca-2.webp",
+      "descricao": "Porco-espinho dançando, quadro 2 de 2"
+    },
+    "personagem.coelhinha.danca.2": {
+      "status": "aprovado",
+      "src": "characters/coelhinha/danca-2.webp",
+      "descricao": "Coelhinha dançando, quadro 2 de 2"
+    },
+    "personagem.ursinho.danca.2": {
+      "status": "aprovado",
+      "src": "characters/ursinho/danca-2.webp",
+      "descricao": "Ursinho dançando, quadro 2 de 2"
+    },
+    "interface.capa-macas": {
+      "status": "aprovado",
+      "src": "ui/capa-macas.webp",
+      "descricao": "Os quatro amigos colhendo maçãs. Capa da história no mapa"
+    },
+    "interface.capa-passeio": {
+      "status": "aprovado",
+      "src": "ui/capa-passeio.webp",
+      "descricao": "Os quatro amigos passeando pela trilha. Capa do treino no mapa"
+    },
+    "interface.capa-piquenique": {
+      "status": "aprovado",
+      "src": "ui/capa-piquenique.webp",
+      "descricao": "Os quatro amigos no piquenique. Guardada, ainda sem uso"
+    },
+    "personagem.ourico.tocando": {
+      "status": "aprovado",
+      "src": "characters/ourico/tocando.webp",
+      "descricao": "Porco-espinho tocando, para o piano"
+    },
+    "personagem.ourico.comemorando": {
+      "status": "aprovado",
+      "src": "characters/ourico/comemorando.webp",
+      "descricao": "Porco-espinho comemorando, para o piano"
+    },
+    "interface.mapa": {
+      "status": "aprovado",
+      "src": "backgrounds/mapa.webp",
+      "descricao": "Mapa do bosque: seis lugares e uma trilha. Entregue em 1672x941"
+    },
+    "cenario.clareira-musical": {
+      "status": "aprovado",
+      "src": "backgrounds/clareira-musical.webp",
+      "descricao": "Clareira Musical. Entregue em 1672x941"
+    },
+    "objeto.folhinha": {
+      "status": "aprovado",
+      "src": "objects/folhinha.webp",
+      "descricao": "Folhinha solta que sobe e desce no Cantinho do Sossego"
+    },
+    "som.chuva": {
+      "status": "aprovado",
+      "src": "objects/som-chuva.webp",
+      "descricao": "Figura do som da chuva"
+    },
+    "som.vento": {
+      "status": "aprovado",
+      "src": "objects/som-vento.webp",
+      "descricao": "Figura do som do vento nas folhas"
+    },
+    "som.passaros": {
+      "status": "aprovado",
+      "src": "objects/som-passaros.webp",
+      "descricao": "Figura do som dos passarinhos"
+    },
+    "som.riacho": {
+      "status": "aprovado",
+      "src": "objects/som-riacho.webp",
+      "descricao": "Figura do som do riacho"
+    },
+    "cenario.sossego": {
+      "status": "aprovado",
+      "src": "backgrounds/sossego.webp",
+      "descricao": "Cantinho do Sossego no fim da tarde, com rede, lanterna e laguinho. Entregue em 1672x941"
+    },
+    "personagem.ursinho.dormindo": {
+      "status": "aprovado",
+      "src": "characters/ursinho/dormindo.webp",
+      "descricao": "Ursinho dormindo, para Boa noite, amigos"
+    },
+    "personagem.coelhinha.dormindo": {
+      "status": "aprovado",
+      "src": "characters/coelhinha/dormindo.webp",
+      "descricao": "Coelhinha dormindo, para Boa noite, amigos"
+    },
+    "personagem.ourico.dormindo": {
+      "status": "aprovado",
+      "src": "characters/ourico/dormindo.webp",
+      "descricao": "Porco-espinho dormindo, para Boa noite, amigos"
+    },
+    "crianca.abraco": {
+      "status": "aprovado",
+      "src": "characters/crianca/abraco.webp",
+      "descricao": "Criança se abraçando, para o Alongamento dos amigos"
+    },
+    "cenario.jardim": {
+      "status": "aprovado",
+      "src": "backgrounds/jardim.webp",
+      "descricao": "Jardim das Descobertas de perto, com o canteiro vazio"
+    },
+    "objeto.semente": {
+      "status": "aprovado",
+      "src": "objects/semente.webp",
+      "descricao": "Sementinha"
+    },
+    "objeto.broto": {
+      "status": "aprovado",
+      "src": "objects/broto.webp",
+      "descricao": "Brotinho com duas folhas"
+    },
+    "objeto.biscoito": {
+      "status": "aprovado",
+      "src": "objects/biscoito.webp",
+      "descricao": "Biscoito redondo, o círculo"
+    },
+    "objeto.almofada": {
+      "status": "aprovado",
+      "src": "objects/almofada.webp",
+      "descricao": "Almofada azul, o quadrado"
+    },
+    "objeto.bandeirinha": {
+      "status": "aprovado",
+      "src": "objects/bandeirinha.webp",
+      "descricao": "Bandeirinha coral, o triângulo"
+    },
+    "objeto.peixinho": {
+      "status": "aprovado",
+      "src": "objects/peixinho.webp",
+      "descricao": "Peixinho laranja, de lado"
+    },
+    "objeto.abelhinha": {
+      "status": "aprovado",
+      "src": "objects/abelhinha.webp",
+      "descricao": "Abelhinha, de lado"
+    },
+    "objeto.laguinho": {
+      "status": "aprovado",
+      "src": "objects/laguinho.webp",
+      "descricao": "Laguinho com pedras, casa do peixinho"
+    },
+    "objeto.ninho": {
+      "status": "aprovado",
+      "src": "objects/ninho.webp",
+      "descricao": "Ninho vazio no galho, casa do passarinho"
+    },
+    "objeto.colmeia": {
+      "status": "aprovado",
+      "src": "objects/colmeia.webp",
+      "descricao": "Colmeia no galho, casa da abelhinha"
+    },
+    "objeto.passarinho": {
+      "status": "aprovado",
+      "src": "objects/passarinho-azul.webp",
+      "descricao": "Passarinho azul, de lado, para Onde cada coisa mora?"
+    },
+    "objeto.pontinha": {
+      "status": "aprovado",
+      "src": "objects/pontinha.webp",
+      "descricao": "Pontinha de tronco, de lado, para a Ponte do riacho"
+    },
+    "objeto.botaozinho": {
+      "status": "aprovado",
+      "src": "objects/botaozinho.webp",
+      "descricao": "Botãozinho de flor fechado"
+    },
+    "objeto.aberta.rosa": {
+      "status": "aprovado",
+      "src": "objects/flor-aberta-rosa.webp",
+      "descricao": "Flor rosa aberta, de frente, sem caule"
+    },
+    "objeto.aberta.amarela": {
+      "status": "aprovado",
+      "src": "objects/flor-aberta-amarela.webp",
+      "descricao": "Flor amarela aberta, de frente, sem caule"
+    },
+    "objeto.aberta.azul": {
+      "status": "aprovado",
+      "src": "objects/flor-aberta-azul.webp",
+      "descricao": "Flor azul aberta, de frente, sem caule"
+    },
+    "objeto.aberta.branca": {
+      "status": "aprovado",
+      "src": "objects/flor-aberta-branca.webp",
+      "descricao": "Flor branca aberta, de frente, sem caule"
+    },
+    "objeto.regador": {
+      "status": "aprovado",
+      "src": "objects/regador.webp",
+      "descricao": "Regador inclinado, sem água"
+    },
+    "objeto.gotinhas": {
+      "status": "aprovado",
+      "src": "objects/gotinhas.webp",
+      "descricao": "Três gotas de água caindo"
+    },
+    "objeto.sol": {
+      "status": "aprovado",
+      "src": "objects/sol.webp",
+      "descricao": "Sol redondo, sem rosto"
+    },
+    "crianca.montanha": {
+      "status": "aprovado",
+      "src": "characters/crianca/montanha.webp",
+      "descricao": "Criança: mãos juntas no alto, para as Poses do bosque"
+    },
+    "crianca.arvore": {
+      "status": "aprovado",
+      "src": "characters/crianca/arvore.webp",
+      "descricao": "Criança: um pé no alto e braços para cima, para as Poses do bosque"
+    },
+    "crianca.flamingo": {
+      "status": "aprovado",
+      "src": "characters/crianca/flamingo.webp",
+      "descricao": "Criança: um pé no alto e braços abertos, para as Poses do bosque"
+    },
+    "crianca.estrela": {
+      "status": "aprovado",
+      "src": "characters/crianca/estrela.webp",
+      "descricao": "Criança: pernas e braços abertos, para as Poses do bosque"
+    },
+    "personagem.coelhinha.espelho": {
+      "status": "aprovado",
+      "src": "characters/coelhinha/de-frente.webp",
+      "descricao": "Coelhinha de frente, parada, para o Espelho dos Amigos"
+    },
+    "personagem.coelhinha.bracos-cima": {
+      "status": "aprovado",
+      "src": "characters/coelhinha/bracos-cima.webp",
+      "descricao": "Coelhinha braços para cima, para o Espelho dos Amigos"
+    },
+    "personagem.coelhinha.bracos-abertos": {
+      "status": "aprovado",
+      "src": "characters/coelhinha/bracos-abertos.webp",
+      "descricao": "Coelhinha braços abertos, para o Espelho dos Amigos"
+    },
+    "personagem.coelhinha.abaixada": {
+      "status": "aprovado",
+      "src": "characters/coelhinha/abaixada.webp",
+      "descricao": "Coelhinha agachada, mãos nos joelhos, para o Espelho dos Amigos"
+    },
+    "personagem.coelhinha.inclinada": {
+      "status": "aprovado",
+      "src": "characters/coelhinha/inclinada.webp",
+      "descricao": "Coelhinha inclinada para um lado; o jogo espelha para o outro, para o Espelho dos Amigos"
+    }
+  },
+  "_cenas": "Qual cenário aparece em cada movimento.",
+  "cenas": {
+    "ARMS_RAISED": "cenario.clareira",
+    "BODY_CROUCHED": "cenario.casinha",
+    "LEAN_LEFT": "cenario.caminho",
+    "LEAN_RIGHT": "cenario.caminho",
+    "ARMS_EXTENDED": "cenario.clareira",
+    "ARMS_OPEN": "cenario.ponte"
+  },
+  "_demonstracoes": "Quem mostra cada movimento: parado e fazendo.",
+  "demonstracoes": {
+    "ARMS_RAISED": [
+      "crianca.parada",
+      "crianca.ARMS_RAISED"
+    ],
+    "BODY_CROUCHED": [
+      "crianca.parada",
+      "crianca.BODY_CROUCHED"
+    ],
+    "LEAN_LEFT": [
+      "crianca.parada",
+      "crianca.LEAN_LEFT"
+    ],
+    "LEAN_RIGHT": [
+      "crianca.parada",
+      "crianca.LEAN_RIGHT"
+    ],
+    "ARMS_EXTENDED": [
+      "crianca.parada",
+      "crianca.ARMS_EXTENDED"
+    ],
+    "ARMS_OPEN": [
+      "crianca.parada",
+      "crianca.ARMS_OPEN"
+    ],
+    "JUMP": [
+      "crianca.impulso",
+      "crianca.pulo"
+    ],
+    "STEP": [
+      "crianca.andar.1",
+      "crianca.andar.2"
+    ]
+  }
+}

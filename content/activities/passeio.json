@@ -1,0 +1,12 @@
+{
+  "_leia": "Passeio do bosque: as brincadeiras seguem sozinhas. A última de cada volta é calma e fica sempre por último. `semGestoMs` conta só o silêncio: enquanto alguém fala, a criança está ouvindo. `semConvite` são as brincadeiras em que só olhar já vale. `semAvancoMs` é para as que esperam a criança sem prazo: se o gesto não é reconhecido, ela não fica presa.",
+  "voltas": [
+    ["MOV-N01", "JAR-N04", "MUS-03", "MOV-N08", "SOS-N01"],
+    ["a-cesta-de-macas", "JAR-N01", "MUS-04", "MOV-N04", "SOS-N04"],
+    ["MUS-05", "JAR-N03", "MOV-N05", "MUS-06", "SOS-N02"],
+    ["MUS-02", "JAR-N06", "MOV-N07", "MUS-N01", "JAR-N05", "SOS-N05"],
+    ["MUS-08", "JAR-N02", "MUS-01", "MUS-07", "SOS-N03"]
+  ],
+  "semConvite": ["SOS-N01"],
+  "tempos": { "respiroMs": 400, "escolhaMs": 6000, "descansoMs": 40000, "semGestoMs": 30000, "semAvancoMs": 70000, "sumiuMs": 180000 }
+}
